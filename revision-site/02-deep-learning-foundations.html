@@ -1,0 +1,163 @@
+<!doctype html>
+        <html lang="en">
+        <head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1">
+          <title>Deep Learning Foundations</title>
+          <link rel="stylesheet" href="styles.css">
+          <script>
+            window.MathJax = {
+              tex: {
+                inlineMath: [['\\(', '\\)']],
+                displayMath: [['\\[', '\\]']]
+              },
+              options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+              }
+            };
+          </script>
+          <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        </head>
+        <body>
+          <main class="page">
+            <header class="hero">
+              <p class="eyebrow">MAP545 Revision Site</p>
+              <h1>Deep Learning Foundations</h1>
+              <p class="subtitle">DL Foundations</p>
+              <nav class="top-nav">
+                <a class="nav-pill" href="index.html">Index</a>
+<a class="nav-pill" href="01-optimization-foundations-and-basic-descent.html">01. Optimization Foundations</a>
+<a class="nav-pill active" href="02-deep-learning-foundations.html">02. DL Foundations</a>
+<a class="nav-pill" href="03-optimization-extensions-i.html">03. Optimization Extensions I</a>
+<a class="nav-pill" href="04-deep-learning-training-hyperparameters-and-regularization.html">04. DL Training and Regularization</a>
+<a class="nav-pill" href="05-convolutional-neural-networks.html">05. CNNs</a>
+<a class="nav-pill" href="06-recurrent-neural-networks-and-embeddings.html">06. RNNs and Embeddings</a>
+<a class="nav-pill" href="07-optimization-extensions-ii-and-dl-optimizers.html">07. Optimization Extensions II</a>
+<a class="nav-pill" href="exam-recap.html">Exam Recap</a>
+<a class="nav-pill" href="quiz-trainer.html">Quiz Trainer</a>
+              </nav>
+            </header>
+            <div class="chapter-nav">
+          <a class="nav-pill" href="01-optimization-foundations-and-basic-descent.html">&larr; Optimization Foundations</a>
+          <a class="nav-pill" href="index.html">Back to Index</a>
+          <a class="nav-pill" href="03-optimization-extensions-i.html">Optimization Extensions I &rarr;</a>
+        </div>
+        <div class="sections">
+          <section class="panel">
+            <h2>Chapter Overview</h2>
+            <p>This chapter covers the deep-learning foundations introduced before the specialized architecture lectures: the supervised learning framework, loss and risk, Bayes predictors, validation, the historical perceptron, multilayer neural networks, logistic regression, multiclass outputs, and backpropagation.</p>
+<p>It matters because the rest of the deep-learning material assumes you already know what a neuron computes, how a neural network is written layer by layer, and why backpropagation is the key computational ingredient rather than an optimizer by itself.</p>
+<p>The course's path is deliberate: start from simple predictors, understand why the perceptron is historically important but limited, replace the hard threshold by smoother surrogates such as sigmoid and logistic loss, then scale to multilayer networks with backpropagation.</p>
+
+          </section>
+          <section class="panel">
+            <h2>Important Definitions</h2>
+            <ul>
+  <li><strong>Supervised learning setup.</strong> Data are pairs <code>(X, Y)</code> drawn i.i.d. from an unknown distribution <code>D</code>, with training set <code>D<sub>n</sub> = {(X<sub>1</sub>, Y<sub>1</sub>), ..., (X<sub>n</sub>, Y<sub>n</sub>)}</code>.</li>
+  <li><strong>Predictor.</strong> A function <code>f : X -&gt; Y</code> chosen from a class <code>F</code>.</li>
+  <li><strong>Loss.</strong> <code>&ell;(Y, f(X))</code> measures prediction quality for one example.</li>
+  <li><strong>Risk.</strong> <code>R(f) = E[&ell;(Y, f(X))]</code>, the expected loss on a fresh sample from the data distribution.</li>
+  <li><strong>Bayes predictor.</strong> The predictor <code>f*</code> minimizing the conditional expected loss for each input <code>x</code>.</li>
+  <li><strong>Neuron.</strong> A unit computing a weighted sum of inputs, adding a bias, then applying an activation function.</li>
+  <li><strong>Perceptron.</strong> A binary classifier using the step activation <code>1<sub>z &gt; 0</sub></code> on an affine score.</li>
+  <li><strong>Logistic regression.</strong> Binary classification model using a sigmoid output and logistic/cross-entropy loss.</li>
+  <li><strong>Backpropagation.</strong> Efficient recursive computation of gradients in a layered network by reusing intermediate chain-rule terms.</li>
+  <li><strong>Multiclass logistic regression.</strong> Softmax-based generalization assigning one score vector and one probability distribution over classes.</li>
+</ul>
+
+          </section>
+          <section class="panel">
+            <h2>Key Concepts and Intuition</h2>
+            <ul>
+  <li><strong>Learning is defined through loss, not through intuition alone.</strong> The lectures insist that "good predictor" only becomes meaningful after choosing a loss and hence a risk.</li>
+  <li><strong>The Bayes predictor is a reference point, not a trainable object.</strong> It is the theoretical best rule for the chosen loss, but it depends on the unknown data distribution.</li>
+  <li><strong>The perceptron is historically foundational but practically too rigid.</strong> It assumes a linear decision boundary and separable data, which the lecture explicitly treats as too restrictive.</li>
+  <li><strong>Going deep means composing affine maps and nonlinearities.</strong> Once one hidden layer is allowed, the network can represent functions a single perceptron cannot, such as XOR-style logic.</li>
+  <li><strong>Backpropagation is an efficiency breakthrough.</strong> The point is not just that chain rule works, but that it can be organized so the whole gradient is computed in one forward/backward sweep instead of one pass per parameter.</li>
+</ul>
+
+          </section>
+          <section class="panel">
+            <h2>Mathematical Content</h2>
+            <p><strong>Learning framework.</strong></p>
+<div class="formula">\[R(f) = \mathbb{E}[ \ell(Y, f(X)) ]\]</div>
+<div class="formula">\[0-1 loss: \ell(Y, f(X)) = 1_{Y \neq  f(X)}, quadratic loss: \ell(Y, f(X)) = |Y - f(X)|^{2}\]</div>
+<div class="formula">\[\text{Bayes predictor:} f^*(x) \in \operatorname{argmin}_{p \in Y} \mathbb{E}[ \ell(Y, p) \mid X = x ]\]</div>
+<div class="formula">\[\text{For binary 0-1 classification:} f^*(X) = +1 if P(Y=+1 \mid X) \ge 1/2, otherwise -1\]</div>
+<div class="formula">\[\text{For quadratic regression:} f^*(X) = \mathbb{E}[Y \mid X]\]</div>
+<p><strong>Neuron and perceptron.</strong></p>
+<div class="formula">\[a = \sigma( \sum_{j=1}^{d} w_{j}x_{j} + b )\]</div>
+<div class="formula">\[\sigma(z) = 1_{z > 0}\]</div>
+<div class="formula">\[\text{Objective in perceptron notation:} y_{i} \langle  w~, x~_{i}  \rangle \ge 0\]</div>
+<div class="formula">\[\text{Perceptron update:} if y_{i} \langle  w~, x~_{i}  \rangle \le 0, then w~ \leftarrow w~ + y_{i}x~_{i}\]</div>
+<div class="formula">\[\text{Perceptron surrogate loss:} \ell_{i}(w~) = \max(0, -y_{i}\langle w~, x~_{i} \rangle)\]</div>
+<p>The lecture derives a finite-update bound in the separable case: if the margin is <code>&gamma;</code> and the inputs are bounded by <code>R</code>, the number of effective updates is bounded by <code>(1 + R<sup>2</sup>) / &gamma;<sup>2</sup></code>.</p>
+<p><strong>Logistic regression.</strong></p>
+<div class="formula">\[\sigma(z) = 1 / (1 + e^{-z})\]</div>
+<div class="formula">\[\text{logistic loss:} \ell(y, y^) = \log(1 + \exp(-y y^))\]</div>
+<div class="formula">\[\min_{w,b} (1/n) \sum_{i=1}^{n} \log(1 + \exp(-y_{i}(\langle w, x_{i} \rangle + b)))\]</div>
+<div class="formula">\[P(Y = 1 \mid X = x) = 1 / (1 + \exp(-\langle w, x \rangle - b))\]</div>
+<p><strong>Layered neural network notation.</strong></p>
+<div class="formula">\[z^{(k)} = W^{(k)}a^{(k-1)} + b^{(k)}, a^{(k)} = \sigma( z^{(k)} )\]</div>
+<p><strong>Backpropagation equations.</strong></p>
+<div class="formula">\[\delta^{(L)} = \sigma'(z^{(L)}) \odot (\partial\ell/\partial a)(y, a^{(L)})\]</div>
+<div class="formula">\[\delta^{(k)} = (W^{(k+1)})^{T}\delta^{(k+1)} \odot \sigma'(z^{(k)})\]</div>
+<div class="formula">\[\partial C / \partial b^{(k)}_{j} = \delta^{(k)}_{j}, \partial C / \partial w^{(k)}_{i,j} = a^{(k-1)}_{j} \delta^{(k)}_{i}\]</div>
+<p><strong>Training loop.</strong> Initialize weights and biases randomly, run feedforward on the batch, compute the batch loss, run backpropagation from the last layer to the first, then update parameters with a gradient-based optimizer.</p>
+<p><strong>Multiclass outputs.</strong></p>
+<div class="formula">\[P(Y = y \mid X = x) = \exp(\langle w~_{y}, x \rangle) / \sum_{k=1}^{K} \exp(\langle w~_{k}, x \rangle)\]</div>
+<div class="formula">\[- log-likelihood = - \sum_{i=1}^{n} \log P(Y = y_{i} \mid X = x_{i})\]</div>
+
+          </section>
+          <section class="panel">
+            <h2>Distinctions and Comparisons</h2>
+            <ul>
+  <li><strong>Loss vs risk.</strong> Loss is per-sample; risk is the average over the unknown data distribution.</li>
+  <li><strong>Perceptron vs logistic regression.</strong> The perceptron uses a hard threshold and linear separability assumptions; logistic regression uses a probabilistic sigmoid model and a smooth optimization objective.</li>
+  <li><strong>Backpropagation vs optimization.</strong> Backpropagation computes gradients; GD, SGD, Adam, and so on use those gradients to update parameters.</li>
+  <li><strong>Binary sigmoid vs multiclass softmax.</strong> A binary task maps naturally to one sigmoid probability; a multiclass task needs a normalized vector over classes.</li>
+  <li><strong>Validation vs test.</strong> Validation is for model choice; test is the final assessment and must not be used as a tuning signal.</li>
+</ul>
+
+          </section>
+          <section class="panel">
+            <h2>Exam-Oriented Understanding</h2>
+            <ul>
+  <li>For a neuron, always say all three components: weighted sum, bias, activation.</li>
+  <li>For the perceptron algorithm, give the update equation and say when it is triggered. Also say clearly that the algorithm is limited to a single linear threshold unit and separable data.</li>
+  <li>For backpropagation, mention the naive alternative: computing each gradient coordinate separately would require a number of passes proportional to the number of parameters.</li>
+  <li>For output-layer questions, tie the answer to the task: linear for regression, sigmoid for binary classification, softmax for multiclass classification.</li>
+  <li>A common incomplete answer is to write formulas without explaining what quantity is being predicted or minimized.</li>
+</ul>
+
+          </section>
+          <section class="panel">
+            <h2>Source References</h2>
+            <ul class="source-list">
+<li><strong>Deep Learning Lecture 1</strong> (<a href="../2026_DL_1.pdf"><code>2026_DL_1.pdf</code></a>), slides 8-13: Supervised learning framework, losses, risk, Bayes predictor, validation.</li>
+<li><strong>Deep Learning Lecture 1</strong> (<a href="../2026_DL_1.pdf"><code>2026_DL_1.pdf</code></a>), slides 29-42: Neuron, perceptron, perceptron algorithm, convergence, limits.</li>
+<li><strong>Deep Learning Lecture 1</strong> (<a href="../2026_DL_1.pdf"><code>2026_DL_1.pdf</code></a>), slides 56-63: One hidden layer, logistic regression, relation to smooth classification losses.</li>
+<li><strong>Deep Learning Lecture 1</strong> (<a href="../2026_DL_1.pdf"><code>2026_DL_1.pdf</code></a>), slides 71-81: Backpropagation equations and feedforward/backprop training loop.</li>
+<li><strong>Deep Learning Lecture 1</strong> (<a href="../2026_DL_1.pdf"><code>2026_DL_1.pdf</code></a>), slides 84-86: Multiclass logistic regression via maximum likelihood.</li>
+</ul>
+<div class="source-note">Only lecture PDFs are used as content sources here. The sample exam is used only to choose emphasis and exam-answer style.</div>
+          </section>
+          <section class="panel">
+            <h2>Relevant Exam Alignment</h2>
+            <p>The sample exam heavily targets this chapter: neuron operation, perceptron update, input/output layer choice, why backpropagation improves on a naive gradient computation, why perceptron does not train deep networks, and the exact role of the activation function.</p>
+<p>The safest exam strategy is to answer in a sentence-first format: define the object, write the key equation, then state the limitation or interpretation.</p>
+
+          </section>
+        </div>
+        <div class="chapter-nav">
+          <a class="nav-pill" href="01-optimization-foundations-and-basic-descent.html">&larr; Optimization Foundations</a>
+          <a class="nav-pill" href="index.html">Back to Index</a>
+          <a class="nav-pill" href="03-optimization-extensions-i.html">Optimization Extensions I &rarr;</a>
+        </div>
+
+            <footer>
+              Built locally from the PDFs in this folder. Lecture chapters use the lecture PDFs as their content source. The exam recap and quiz pages use the local exam PDFs for question wording, correction guidance, and emphasis, with non-lecture-backed material explicitly flagged.
+            </footer>
+          </main>
+        </body>
+        </html>

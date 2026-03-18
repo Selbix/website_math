@@ -1,0 +1,165 @@
+<!doctype html>
+        <html lang="en">
+        <head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1">
+          <title>Recurrent Neural Networks, Sequence Training, and Embeddings</title>
+          <link rel="stylesheet" href="styles.css">
+          <script>
+            window.MathJax = {
+              tex: {
+                inlineMath: [['\\(', '\\)']],
+                displayMath: [['\\[', '\\]']]
+              },
+              options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+              }
+            };
+          </script>
+          <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        </head>
+        <body>
+          <main class="page">
+            <header class="hero">
+              <p class="eyebrow">MAP545 Revision Site</p>
+              <h1>Recurrent Neural Networks, Sequence Training, and Embeddings</h1>
+              <p class="subtitle">RNNs and Embeddings</p>
+              <nav class="top-nav">
+                <a class="nav-pill" href="index.html">Index</a>
+<a class="nav-pill" href="01-optimization-foundations-and-basic-descent.html">01. Optimization Foundations</a>
+<a class="nav-pill" href="02-deep-learning-foundations.html">02. DL Foundations</a>
+<a class="nav-pill" href="03-optimization-extensions-i.html">03. Optimization Extensions I</a>
+<a class="nav-pill" href="04-deep-learning-training-hyperparameters-and-regularization.html">04. DL Training and Regularization</a>
+<a class="nav-pill" href="05-convolutional-neural-networks.html">05. CNNs</a>
+<a class="nav-pill active" href="06-recurrent-neural-networks-and-embeddings.html">06. RNNs and Embeddings</a>
+<a class="nav-pill" href="07-optimization-extensions-ii-and-dl-optimizers.html">07. Optimization Extensions II</a>
+<a class="nav-pill" href="exam-recap.html">Exam Recap</a>
+<a class="nav-pill" href="quiz-trainer.html">Quiz Trainer</a>
+              </nav>
+            </header>
+            <div class="chapter-nav">
+          <a class="nav-pill" href="05-convolutional-neural-networks.html">&larr; CNNs</a>
+          <a class="nav-pill" href="index.html">Back to Index</a>
+          <a class="nav-pill" href="07-optimization-extensions-ii-and-dl-optimizers.html">Optimization Extensions II &rarr;</a>
+        </div>
+        <div class="sections">
+          <section class="panel">
+            <h2>Chapter Overview</h2>
+            <p>This chapter covers the sequence-modeling lecture: recurrent neural-network architectures, backpropagation through time, vanishing and exploding gradients in the recurrent setting, gating with LSTM and GRU, truncated BPTT, 1-D convolutions for sequences, autoencoders, and embeddings.</p>
+<p>It matters because the course treats recurrence as the natural extension of neural networks from static inputs to time-dependent or ordered inputs. The exam-aligned questions are about the recurrence equation, the specific meaning of vanishing gradient in RNNs, and the computational motivation for TBPTT.</p>
+<p>The lecture's key conceptual shift is parameter sharing over time rather than over space. Once the same recurrent weights are reused across many time steps, memory and gradient propagation become the central issues.</p>
+
+          </section>
+          <section class="panel">
+            <h2>Important Definitions</h2>
+            <ul>
+  <li><strong>Hidden state.</strong> Internal recurrent memory vector carrying information from one time step to the next.</li>
+  <li><strong>Unfolded RNN.</strong> Time-expanded view of a recurrent network where one recurrent cell becomes a long chain of tied copies.</li>
+  <li><strong>Deep RNN.</strong> Recurrent network with multiple hidden layers stacked vertically.</li>
+  <li><strong>Bi-directional RNN (BRNN).</strong> Sequence model using one recurrence forward in time and one backward in time.</li>
+  <li><strong>BPTT.</strong> Backpropagation through time: gradient computation on the unfolded recurrent graph.</li>
+  <li><strong>Vanishing / exploding gradient in RNNs.</strong> Product of many Jacobian factors shrinks or grows exponentially, making early-time influence too small or too unstable.</li>
+  <li><strong>Gradient clipping.</strong> Cap large gradients to stabilize training.</li>
+  <li><strong>LSTM.</strong> Gated recurrent architecture introducing a cell state and gates to mitigate structural vanishing/exploding along the memory path.</li>
+  <li><strong>GRU.</strong> Simpler gated recurrent unit with reset and update gates and no separate cell state.</li>
+  <li><strong>TBPTT.</strong> Truncated backpropagation through time, where the forward and backward horizons are limited.</li>
+  <li><strong>Autoencoder.</strong> Network mapping data to itself through a latent representation, often with a lower-dimensional bottleneck.</li>
+  <li><strong>One-hot encoding.</strong> Sparse discrete representation with one active coordinate per category.</li>
+  <li><strong>Embedding.</strong> Learned dense continuous representation of a discrete category.</li>
+</ul>
+
+          </section>
+          <section class="panel">
+            <h2>Key Concepts and Intuition</h2>
+            <ul>
+  <li><strong>Recurrence means parameter sharing across time.</strong> The same recurrent matrices are reused at every time step, which is why the unfolded network can be deep even when the cell definition is simple.</li>
+  <li><strong>The hidden state is the memory carrier.</strong> Each new state mixes the previous state and current input, so forgetting or preserving information becomes a structural issue.</li>
+  <li><strong>Vanishing gradient in RNNs has a temporal interpretation.</strong> The lecture is careful here: the whole gradient does not literally become zero. Rather, the terms corresponding to early inputs become negligible, so long-term dependencies are not learned.</li>
+  <li><strong>Gates create protected memory paths.</strong> LSTM and GRU keep part of the existing state and add new content on top of it, which creates shortcut-like paths for information and gradients.</li>
+  <li><strong>TBPTT is a computational compromise.</strong> It lowers memory use and often speeds training, but it may worsen the long-term memory problem because the backward horizon is shortened.</li>
+  <li><strong>Embeddings are trainable replacements for one-hot vectors.</strong> The lecture frames them as low-dimensional dense representations where geometric relations may become meaningful after training.</li>
+</ul>
+
+          </section>
+          <section class="panel">
+            <h2>Mathematical Content</h2>
+            <p><strong>Base RNN equations.</strong></p>
+<div class="formula">\[h_{t} = \tanh( W_{HH} h_{t-1} + W_{IH} x_{t} + b_{h} )\]</div>
+<div class="formula">\[y^_{t} = softmax( W_{HO} h_{t} + b_{out} )\]</div>
+<p>For a BRNN with fully connected output, the lecture writes:</p>
+<div class="formula">\[y^_{t} = W_{HO}^{\to} h_{t}^{\to} + W_{HO}^{<-} h_{t}^{<-} + b_{o}\]</div>
+<p><strong>BPTT core equation.</strong></p>
+<div class="formula">\[\partial L_{K} / \partial W_{HH} = (\partial L_{K} / \partial y^_{K}) (\partial y^_{K} / \partial h_{K}) \sum_{k=1}^{K} ( \prod_{m=k+1}^{K} \partial h_{m} / \partial h_{m-1} ) (\partial h_{k} / \partial W_{HH})\]</div>
+<div class="formula">\[\partial h_{m} / \partial h_{m-1} = W_{HH} tanh'( W_{HH}h_{m-1} + W_{IH}x_{m} + b_{h} )\]</div>
+<p><strong>Vanishing gradient mechanism.</strong> Because <code>tanh'(u) &le; 1</code>, if the operator norm of the recurrent Jacobian stays below one, products of the form <code>&prod; &part;h<sub>m</sub>/&part;h<sub>m-1</sub></code> shrink, so early-time contributions become negligible.</p>
+<p><strong>Exploding gradient countermeasure.</strong></p>
+<p>The lecture recommends gradient clipping and also mentions penalizations designed to preserve gradient norms over time.</p>
+<p><strong>LSTM.</strong></p>
+<div class="formula">\[c_{t} = f_{t} \odot c_{t-1} + i_{t} \odot g_{t}\]</div>
+<div class="formula">\[\partial c_{t} / \partial c_{t-1} = \operatorname{diag}(f_{t})\]</div>
+<div class="formula">\[\partial L_{K} / \partial c_{k} = ( \prod_{m=k+1}^{K} \operatorname{diag}(f_{m}) ) (\partial L_{K} / \partial c_{K})\]</div>
+<p>The lecture's message is that the additive cell-state path mitigates structural vanishing/exploding effects, even if it does not magically remove all optimization difficulty.</p>
+<p><strong>GRU.</strong></p>
+<div class="formula">\[r_{t} = \sigma(W_{r,h}h_{t-1} + W_{r,x}x_{t} + b_{r})\]</div>
+<div class="formula">\[z_{t} = \sigma(W_{z,h}h_{t-1} + W_{z,x}x_{t} + b_{z})\]</div>
+<div class="formula">\[h~_{t} = \tanh( W_{h}(r_{t} \odot h_{t-1}) + W_{x}x_{t} + b )\]</div>
+<div class="formula">\[h_{t} = z_{t} \odot h_{t-1} + (1 - z_{t}) \odot h~_{t}\]</div>
+<p><strong>TBPTT.</strong></p>
+<div class="formula">\[TBPTT(k_{1}, k_{2}): run forward for k_{1} steps, backpropagate for k_{2} steps, update, repeat\]</div>
+<p>The lecture highlights several configurations, including <code>TBPTT(K, K)</code> as full BPTT and <code>TBPTT(k<sub>1</sub>, k<sub>1</sub>)</code> as a common practical choice.</p>
+<p><strong>Embeddings.</strong></p>
+<div class="formula">\[embedding(x) = W one_hot(x), with W \in R^{d x n}\]</div>
+<p>Embeddings are dense, continuous, and trainable. Their axes have no fixed meaning a priori, but the geometry can become semantically useful after training.</p>
+
+          </section>
+          <section class="panel">
+            <h2>Distinctions and Comparisons</h2>
+            <ul>
+  <li><strong>Deep feedforward vanishing gradient vs recurrent vanishing gradient.</strong> In RNNs, the lecture emphasizes loss of influence from early time steps rather than a blanket statement that "the gradient is zero".</li>
+  <li><strong>Standard RNN vs LSTM/GRU.</strong> Standard RNN fully refreshes hidden content each step; LSTM and GRU keep part of the previous content through gates and shortcut-style memory paths.</li>
+  <li><strong>BPTT vs TBPTT.</strong> Full BPTT is exact for the unfolded horizon but expensive; TBPTT is cheaper and lighter on memory but weaker on long dependencies.</li>
+  <li><strong>One-hot vs embedding.</strong> One-hot is sparse and high-dimensional with interpretable axes; embeddings are dense and low-dimensional with learned geometry.</li>
+  <li><strong>Autoencoder vs classifier.</strong> Autoencoders map data to itself for representation learning rather than directly predicting external labels.</li>
+</ul>
+
+          </section>
+          <section class="panel">
+            <h2>Exam-Oriented Understanding</h2>
+            <ul>
+  <li>For the hidden-state equation, write the recurrence explicitly and distinguish the hidden-state size from the number of hidden layers.</li>
+  <li>For vanishing gradient in RNNs, explain the role of repeated Jacobian products and the resulting loss of long-term dependency learning.</li>
+  <li>For TBPTT, mention both advantages and drawback: cheaper computation and memory, but more difficulty with long-term temporal dependencies.</li>
+  <li>For LSTM/GRU, focus on the idea of gated memory preservation rather than trying to reproduce every gate diagram detail from memory.</li>
+  <li>For embeddings, explain why one-hot vectors become impractical for large vocabularies and why dense trainable vectors help.</li>
+</ul>
+
+          </section>
+          <section class="panel">
+            <h2>Source References</h2>
+            <ul class="source-list">
+<li><strong>Deep Learning Lecture 4</strong> (<a href="../2026_DL_4.pdf"><code>2026_DL_4.pdf</code></a>), slides 12-20: Base RNN, unfolded view, deep RNN, bi-directional RNN, recurrence equations.</li>
+<li><strong>Deep Learning Lecture 4</strong> (<a href="../2026_DL_4.pdf"><code>2026_DL_4.pdf</code></a>), slides 21-45: BPTT equation, vanishing/exploding gradients, clipping, LSTM, GRU, comparison of gated models.</li>
+<li><strong>Deep Learning Lecture 4</strong> (<a href="../2026_DL_4.pdf"><code>2026_DL_4.pdf</code></a>), slides 50-55: BPTT alternatives and truncated BPTT configurations.</li>
+<li><strong>Deep Learning Lecture 4</strong> (<a href="../2026_DL_4.pdf"><code>2026_DL_4.pdf</code></a>), slides 57-73: 1-D convolutions, WaveNet, autoencoders, one-hot encoding, embeddings, neural-network pipeline advice.</li>
+</ul>
+<div class="source-note">Only lecture PDFs are used as content sources here. The sample exam is used only to choose emphasis and exam-answer style.</div>
+          </section>
+          <section class="panel">
+            <h2>Relevant Exam Alignment</h2>
+            <p>The sample exam directly asks for the standard RNN hidden-state equation, the RNN-specific interpretation of vanishing gradients, and the definition plus tradeoff of truncated backpropagation through time.</p>
+<p>The most important exam habit here is precision of wording: for RNNs, saying only "the gradient becomes small" is weaker than saying "terms linked to early time steps become negligible, so the network forgets long-range dependencies".</p>
+
+          </section>
+        </div>
+        <div class="chapter-nav">
+          <a class="nav-pill" href="05-convolutional-neural-networks.html">&larr; CNNs</a>
+          <a class="nav-pill" href="index.html">Back to Index</a>
+          <a class="nav-pill" href="07-optimization-extensions-ii-and-dl-optimizers.html">Optimization Extensions II &rarr;</a>
+        </div>
+
+            <footer>
+              Built locally from the PDFs in this folder. Lecture chapters use the lecture PDFs as their content source. The exam recap and quiz pages use the local exam PDFs for question wording, correction guidance, and emphasis, with non-lecture-backed material explicitly flagged.
+            </footer>
+          </main>
+        </body>
+        </html>

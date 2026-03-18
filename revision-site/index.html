@@ -1,0 +1,216 @@
+<!doctype html>
+        <html lang="en">
+        <head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1">
+          <title>MAP545 Revision Synthesis</title>
+          <link rel="stylesheet" href="styles.css">
+          <script>
+            window.MathJax = {
+              tex: {
+                inlineMath: [['\\(', '\\)']],
+                displayMath: [['\\[', '\\]']]
+              },
+              options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+              }
+            };
+          </script>
+          <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        </head>
+        <body>
+          <main class="page">
+            <header class="hero">
+              <p class="eyebrow">MAP545 Revision Site</p>
+              <h1>MAP545 Revision Synthesis</h1>
+              <p class="subtitle">A navigable revision website built only from the local lecture PDFs, with exam emphasis guided by the sample final.</p>
+              <nav class="top-nav">
+                <a class="nav-pill active" href="index.html">Index</a>
+<a class="nav-pill" href="01-optimization-foundations-and-basic-descent.html">01. Optimization Foundations</a>
+<a class="nav-pill" href="02-deep-learning-foundations.html">02. DL Foundations</a>
+<a class="nav-pill" href="03-optimization-extensions-i.html">03. Optimization Extensions I</a>
+<a class="nav-pill" href="04-deep-learning-training-hyperparameters-and-regularization.html">04. DL Training and Regularization</a>
+<a class="nav-pill" href="05-convolutional-neural-networks.html">05. CNNs</a>
+<a class="nav-pill" href="06-recurrent-neural-networks-and-embeddings.html">06. RNNs and Embeddings</a>
+<a class="nav-pill" href="07-optimization-extensions-ii-and-dl-optimizers.html">07. Optimization Extensions II</a>
+<a class="nav-pill" href="exam-recap.html">Exam Recap</a>
+<a class="nav-pill" href="quiz-trainer.html">Quiz Trainer</a>
+              </nav>
+            </header>
+            <section class="panel">
+          <h2>Purpose</h2>
+          <p>This mini-site is an exam-oriented revision synthesis for MAP545, built only from the seven lecture PDFs in the folder for course content. It is deliberately longer and more explicit than the slides: definitions are unpacked, formulas are named, algorithms are contextualized, and the local exam PDFs are used to drive the recap and the practice tooling.</p>
+        </section>
+
+        <section class="panel">
+          <h2>How This Synthesis Is Organized</h2>
+          <ul class="toc">
+            <li>The navigation follows lecture chronology, not topic clustering by discipline.</li>
+            <li>Each chapter page follows the same template: overview, definitions, intuition, mathematical content, comparisons, exam-oriented understanding, source references, and exam alignment.</li>
+            <li>When optimization material overlaps across lectures, the fullest explanation is kept at the earliest natural chapter and later chapters focus on extensions or wrap-up insights.</li>
+            <li>The exam recap page uses the local blank exam and corrected exam as exam-specific sources, but it explicitly flags any corrected item that is not clearly supported by the lecture PDFs.</li>
+            <li>The quiz trainer is lecture-backed and exam-shaped: the lectures provide the content, while the exam PDFs guide emphasis and answer style.</li>
+          </ul>
+        </section>
+
+        <section class="panel">
+          <h2>Course Structure Summary</h2>
+          <div class="grid">
+            <div class="card">
+              <h3>Optimization Track</h3>
+              <p>Foundations and geometry of optimization, GD and SGD, then extensions: acceleration, variance reduction, Newton-type methods, coordinate methods, adaptivity, and practical deep-learning optimizers.</p>
+            </div>
+            <div class="card">
+              <h3>Deep Learning Track</h3>
+              <p>Supervised learning and neural-network basics, training ingredients and regularization, then specialized architectures: CNNs for images and RNNs/embeddings for sequences.</p>
+            </div>
+            <div class="card">
+              <h3>Shared Thread</h3>
+              <p>Backpropagation supplies gradients; optimization determines how these gradients are used. The course repeatedly links architecture design to optimizer behavior, conditioning, and generalization.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Table of Contents</h2>
+          <div class="chapter-links">
+            <a class="chapter-link" href="01-optimization-foundations-and-basic-descent.html">
+  <div class="chapter-number">Chapter 01</div>
+  <h3>Optimization Foundations and Basic Descent Methods</h3>
+  <p>Optimization Foundations. Chronological position in the course: 1 / 7.</p>
+</a>
+<a class="chapter-link" href="02-deep-learning-foundations.html">
+  <div class="chapter-number">Chapter 02</div>
+  <h3>Deep Learning Foundations</h3>
+  <p>DL Foundations. Chronological position in the course: 2 / 7.</p>
+</a>
+<a class="chapter-link" href="03-optimization-extensions-i.html">
+  <div class="chapter-number">Chapter 03</div>
+  <h3>Optimization Extensions I: Acceleration, Variance Reduction, and Newton-Type Methods</h3>
+  <p>Optimization Extensions I. Chronological position in the course: 3 / 7.</p>
+</a>
+<a class="chapter-link" href="04-deep-learning-training-hyperparameters-and-regularization.html">
+  <div class="chapter-number">Chapter 04</div>
+  <h3>Deep Learning Training, Hyperparameters, and Regularization</h3>
+  <p>DL Training and Regularization. Chronological position in the course: 4 / 7.</p>
+</a>
+<a class="chapter-link" href="05-convolutional-neural-networks.html">
+  <div class="chapter-number">Chapter 05</div>
+  <h3>Convolutional Neural Networks</h3>
+  <p>CNNs. Chronological position in the course: 5 / 7.</p>
+</a>
+<a class="chapter-link" href="06-recurrent-neural-networks-and-embeddings.html">
+  <div class="chapter-number">Chapter 06</div>
+  <h3>Recurrent Neural Networks, Sequence Training, and Embeddings</h3>
+  <p>RNNs and Embeddings. Chronological position in the course: 6 / 7.</p>
+</a>
+<a class="chapter-link" href="07-optimization-extensions-ii-and-dl-optimizers.html">
+  <div class="chapter-number">Chapter 07</div>
+  <h3>Optimization Extensions II and Deep-Learning Optimizers</h3>
+  <p>Optimization Extensions II. Chronological position in the course: 7 / 7.</p>
+</a>
+
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Exam Tools</h2>
+          <div class="tool-links">
+            <a class="tool-link" href="exam-recap.html">
+  <div class="chapter-number">Exam Tool</div>
+  <h3>Exam Recap</h3>
+  <p>Question-by-question corrected exam walkthrough with lecture links, scope flags, and cleaned explanations for every item.</p>
+</a>
+<a class="tool-link" href="quiz-trainer.html">
+  <div class="chapter-number">Practice Tool</div>
+  <h3>Quiz Trainer</h3>
+  <p>Interactive lecture-backed practice bank with open-response prompts, auto-checked objective items, and local browser persistence.</p>
+</a>
+
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Source Policy</h2>
+          <p>Course content source PDFs: <a href="../APM52445_Optimization_2026_Lect1_annot.pdf"><code>APM52445_Optimization_2026_Lect1_annot.pdf</code></a>, <a href="../APM52445-Optimization-Lect2.pdf"><code>APM52445-Optimization-Lect2.pdf</code></a>, <a href="../APM52445-Optimization-Lect3.pdf"><code>APM52445-Optimization-Lect3.pdf</code></a>, <a href="../2026_DL_1.pdf"><code>2026_DL_1.pdf</code></a>, <a href="../2026_DL_2.pdf"><code>2026_DL_2.pdf</code></a>, <a href="../2026_DL_3.pdf"><code>2026_DL_3.pdf</code></a>, and <a href="../2026_DL_4.pdf"><code>2026_DL_4.pdf</code></a>.</p>
+          <p>Exam PDFs: <a href="../Exam_Map545.pdf"><code>Exam_Map545.pdf</code></a> for original wording and <a href="../Final Optimization.pdf"><code>Final Optimization.pdf</code></a> for correction guidance. These are used on the exam recap page and to shape the quiz trainer, not to silently rewrite lecture-backed course content.</p>
+        </section>
+
+        <section class="panel">
+          <h2>EXAM MUST KNOW</h2>
+
+          <h3>1. Definitions to know by heart</h3>
+          <ul class="must-know-list">
+            <li>Risk, loss, Bayes predictor, validation/test split, empirical risk minimization.</li>
+            <li>Neuron, perceptron, logistic regression, softmax, backpropagation.</li>
+            <li>Convexity, <code>L</code>-smoothness, <code>&mu;</code>-strong convexity, condition number.</li>
+            <li>Convolution, pooling, weight sharing, feature map, flatten layer.</li>
+            <li>RNN hidden state, BPTT, TBPTT, LSTM, GRU, embedding.</li>
+          </ul>
+
+          <h3>2. Key formulas / update rules / identities to know</h3>
+          <div class="formula">\[\text{Perceptron update:} w~ \leftarrow w~ + y_{i}x~_{i} when y_{i}\langle w~, x~_{i} \rangle \le 0\]</div>
+          <div class="formula">\[\text{GD:} \theta_{t+1} = \theta_{t} - \eta\nabla f(\theta_{t})\]</div>
+          <div class="formula">\[\text{SGD:} \theta_{t} = \theta_{t-1} - \eta_{t}g_{t}(\theta_{t-1})\]</div>
+          <div class="formula">\[\text{Backprop:} \delta^{(k)} = (W^{(k+1)})^{T}\delta^{(k+1)} \odot \sigma'(z^{(k)})\]</div>
+          <div class="formula">\[\text{Softmax:} P(Y=i \mid X=x) = \exp(z_{i}) / \sum_{k} \exp(z_{k})\]</div>
+          <div class="formula">\[\text{Newton:} \theta_{t+1} = \theta_{t} - (\nabla^{2}f(\theta_{t}))^{-1}\nabla f(\theta_{t})\]</div>
+          <div class="formula">\[\text{Heavy Ball:} \theta_{t+1} = \theta_{t} - \eta_{t}\nabla f(\theta_{t}) + \beta_{t}(\theta_{t} - \theta_{t-1})\]</div>
+          <div class="formula">\[\text{RNN:} h_{t} = \tanh(W_{HH}h_{t-1} + W_{IH}x_{t} + b_{h})\]</div>
+          <div class="formula">\[\text{LSTM memory path:} c_{t} = f_{t} \odot c_{t-1} + i_{t} \odot g_{t}\]</div>
+
+          <h3>3. Core concepts most likely to be tested</h3>
+          <ul class="must-know-list">
+            <li>Why backpropagation is computationally efficient and why it is not an optimization algorithm.</li>
+            <li>Why CNNs fit images better than dense MLPs.</li>
+            <li>Why ReLU is usually preferred to sigmoid/tanh in hidden layers, and what dead neurons are.</li>
+            <li>What conditioning means geometrically and why momentum / Newton-type methods help.</li>
+            <li>Why SGD is favored in ML despite weaker asymptotic accuracy than GD.</li>
+            <li>Why gated RNNs help with long-range dependencies.</li>
+          </ul>
+
+          <h3>4. Typical exam reasoning patterns</h3>
+          <ul class="must-know-list">
+            <li>Define the object, then give the equation, then give the interpretation.</li>
+            <li>Compare two nearby concepts by naming the exact difference in trainable parameters, computational cost, or gradient behavior.</li>
+            <li>State assumptions before stating convergence rates.</li>
+            <li>For architecture questions, tie the choice to the data structure: image, sequence, regression, or classification.</li>
+            <li>For optimizer questions, mention both the advantage and the drawback.</li>
+          </ul>
+
+          <h3>5. Common traps and confusions</h3>
+          <ul class="must-know-list">
+            <li>Backpropagation is not GD, SGD, Adam, or any optimizer. It is a gradient-computation procedure.</li>
+            <li>Perceptron algorithm is not a training method for deep networks.</li>
+            <li>0-1 loss is not a practical gradient-based training loss.</li>
+            <li>Pooling and flatten layers do not introduce trainable parameters.</li>
+            <li>In RNNs, vanishing gradient refers especially to early-time contributions becoming negligible.</li>
+            <li>Output-layer choice depends on the prediction target; there is no one-size-fits-all last layer.</li>
+          </ul>
+
+          <h3>6. Minimum knowledge to pass</h3>
+          <ul class="must-know-list">
+            <li><strong>Chapter 1.</strong> Definitions of convexity/smoothness/strong convexity, GD and SGD updates, and the practical GD versus SGD tradeoff.</li>
+            <li><strong>Chapter 2.</strong> Supervised learning setup, neuron operation, perceptron update, logistic regression idea, and what backpropagation does.</li>
+            <li><strong>Chapter 3.</strong> Heavy Ball versus NAG, basic idea of variance reduction, and Newton update.</li>
+            <li><strong>Chapter 4.</strong> ReLU versus sigmoid/tanh, task-compatible output units, at least four regularization techniques, and dropout train/test distinction.</li>
+            <li><strong>Chapter 5.</strong> Convolution versus pooling, why CNNs suit images, and the main signatures of AlexNet / GoogLeNet / ResNet.</li>
+            <li><strong>Chapter 6.</strong> Standard RNN recurrence, vanishing gradient in the recurrent setting, and TBPTT.</li>
+            <li><strong>Chapter 7.</strong> Coordinate/adaptive method intuition and the difference between Adagrad, RMSprop, and Adam.</li>
+          </ul>
+
+          <h3>7. Recurring themes suggested by the example exam</h3>
+          <ul class="must-know-list">
+            <li>The exam rewards phrase-based explanations, not bare formulas.</li>
+            <li>Definitions, update equations, and "why this method / layer / activation?" questions are central.</li>
+            <li>Comparison questions are common: GD versus SGD, convolution versus pooling, RNN versus LSTM/GRU, SAG versus SVRG.</li>
+            <li>Common zero-point mistakes are explicitly hinted by the exam: confusing backpropagation with optimization, ignoring train/test differences in dropout, or omitting assumptions behind rates.</li>
+          </ul>
+        </section>
+
+            <footer>
+              Built locally from the PDFs in this folder. Lecture chapters use the lecture PDFs as their content source. The exam recap and quiz pages use the local exam PDFs for question wording, correction guidance, and emphasis, with non-lecture-backed material explicitly flagged.
+            </footer>
+          </main>
+        </body>
+        </html>

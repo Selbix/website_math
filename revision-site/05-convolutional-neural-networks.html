@@ -1,0 +1,166 @@
+<!doctype html>
+        <html lang="en">
+        <head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1">
+          <title>Convolutional Neural Networks</title>
+          <link rel="stylesheet" href="styles.css">
+          <script>
+            window.MathJax = {
+              tex: {
+                inlineMath: [['\\(', '\\)']],
+                displayMath: [['\\[', '\\]']]
+              },
+              options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+              }
+            };
+          </script>
+          <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        </head>
+        <body>
+          <main class="page">
+            <header class="hero">
+              <p class="eyebrow">MAP545 Revision Site</p>
+              <h1>Convolutional Neural Networks</h1>
+              <p class="subtitle">CNNs</p>
+              <nav class="top-nav">
+                <a class="nav-pill" href="index.html">Index</a>
+<a class="nav-pill" href="01-optimization-foundations-and-basic-descent.html">01. Optimization Foundations</a>
+<a class="nav-pill" href="02-deep-learning-foundations.html">02. DL Foundations</a>
+<a class="nav-pill" href="03-optimization-extensions-i.html">03. Optimization Extensions I</a>
+<a class="nav-pill" href="04-deep-learning-training-hyperparameters-and-regularization.html">04. DL Training and Regularization</a>
+<a class="nav-pill active" href="05-convolutional-neural-networks.html">05. CNNs</a>
+<a class="nav-pill" href="06-recurrent-neural-networks-and-embeddings.html">06. RNNs and Embeddings</a>
+<a class="nav-pill" href="07-optimization-extensions-ii-and-dl-optimizers.html">07. Optimization Extensions II</a>
+<a class="nav-pill" href="exam-recap.html">Exam Recap</a>
+<a class="nav-pill" href="quiz-trainer.html">Quiz Trainer</a>
+              </nav>
+            </header>
+            <div class="chapter-nav">
+          <a class="nav-pill" href="04-deep-learning-training-hyperparameters-and-regularization.html">&larr; DL Training and Regularization</a>
+          <a class="nav-pill" href="index.html">Back to Index</a>
+          <a class="nav-pill" href="06-recurrent-neural-networks-and-embeddings.html">RNNs and Embeddings &rarr;</a>
+        </div>
+        <div class="sections">
+          <section class="panel">
+            <h2>Chapter Overview</h2>
+            <p>This chapter focuses on CNNs as the image-oriented extension of the basic neural-network toolbox. The lecture covers convolution and pooling layers, preprocessing, the specific role of weight sharing, CNN backpropagation, example networks, and a gallery of major architectures from LeNet to ResNet.</p>
+<p>It matters because the course uses CNNs as the canonical answer to image classification. The lecture repeatedly contrasts them with fully connected MLPs to explain why architectural bias matters.</p>
+<p>The main idea is structural efficiency: instead of learning a different weight for every pixel-to-neuron connection, a CNN learns small filters reused across the image, thereby encoding locality and approximate translation invariance.</p>
+
+          </section>
+          <section class="panel">
+            <h2>Important Definitions</h2>
+            <ul>
+  <li><strong>Convolution layer.</strong> Layer that applies learnable filters or kernels across spatial positions instead of using dense all-to-all connections.</li>
+  <li><strong>Kernel / filter.</strong> Small learnable tensor slid across the input to produce one feature map.</li>
+  <li><strong>Feature map.</strong> Activation map produced by one filter.</li>
+  <li><strong>Stride.</strong> Number of pixels by which the filter is shifted horizontally and vertically.</li>
+  <li><strong>Zero-padding.</strong> Border extension by zeros to control output size.</li>
+  <li><strong>Pooling layer.</strong> Layer that summarizes local neighborhoods independently in each depth slice and reduces spatial resolution.</li>
+  <li><strong>Max-pooling.</strong> Pooling operation keeping the maximum value in each pooling window.</li>
+  <li><strong>Weight sharing.</strong> Reusing the same kernel coefficients at every spatial location.</li>
+  <li><strong>Sparse connectivity.</strong> Each output neuron sees only a local receptive field rather than the entire input.</li>
+  <li><strong>Flatten layer.</strong> Reshape operation converting feature maps into a vector before dense layers; it has no trainable parameters.</li>
+</ul>
+
+          </section>
+          <section class="panel">
+            <h2>Key Concepts and Intuition</h2>
+            <ul>
+  <li><strong>Why not a plain MLP for images?</strong> The lecture's answer is that dense networks ignore the spatial structure of the image and cannot efficiently detect the same pattern at different locations without exploding the number of parameters.</li>
+  <li><strong>Convolution uses the right inductive bias.</strong> The same small transformation is applied everywhere, which is appropriate when meaningful features such as edges or motifs can appear anywhere in the image.</li>
+  <li><strong>Pooling trades exact position for robust presence detection.</strong> If a small translation happens in the input, max-pooling often leaves the pooled representation almost unchanged.</li>
+  <li><strong>CNN backpropagation is conceptually the same as MLP backpropagation.</strong> The main change is that one parameter influences many spatial positions because of weight sharing.</li>
+  <li><strong>Architecture history is presented as a sequence of design ideas.</strong> LeNet introduces the classical stack, AlexNet scales it up with ReLU and GPU training, ZFNet uses visualization to improve the design, GoogLeNet reduces parameters with <code>1x1</code> convolutions, and ResNet fixes optimization depth issues with shortcut connections.</li>
+</ul>
+
+          </section>
+          <section class="panel">
+            <h2>Mathematical Content</h2>
+            <p><strong>Convolution formulas.</strong></p>
+<div class="formula">\[O(i, j) = (I * K)(i, j) = \sum_{k}\sum_{l} I(i + k, j + l) K(k, l)\]</div>
+<div class="formula">\[\text{RGB / depth-aware convolution:} O(i, j) = \sum_{k}\sum_{l}\sum_{c} I(i + k, j + l, c) K(k, l, c)\]</div>
+<p>The lecture stresses that kernels are small in width and height but extend through the full input depth. This is the key difference between spatial locality and channel completeness.</p>
+<p><strong>Main hyperparameters of a convolutional layer.</strong></p>
+<ul>
+  <li>Kernel size, typically <code>3x3</code> or <code>5x5</code>.</li>
+  <li>Number of filters / output depth.</li>
+  <li>Stride, usually <code>1</code> and occasionally <code>2</code>.</li>
+  <li>Zero-padding, often chosen so input and output widths match.</li>
+</ul>
+<p><strong>Pooling.</strong></p>
+<p>The lecture uses spatial extent <code>F</code> and stride <code>S</code>, usually <code>F = S = 2</code>. Pooling operates independently on each feature map and has no trainable parameters.</p>
+<p><strong>Why convolution beats dense layers on images.</strong></p>
+<ul>
+  <li>Same transformation everywhere -> translation-aware feature detection.</li>
+  <li>Far fewer parameters -> regularization, lower memory cost, better statistical efficiency, faster computation.</li>
+  <li>Sparse local connections instead of dense global ones.</li>
+</ul>
+<p><strong>Typical CNN pipeline.</strong> Convolution -> activation -> pooling -> repeated feature extraction -> flatten -> fully connected classifier.</p>
+<p><strong>Data processing.</strong></p>
+<p>The lecture recommends channel-wise centering and normalization, plus data augmentation through sampling, translation, mirroring, rotation, and photometric transformations. Noise injection is also discussed as a regularization device.</p>
+<p><strong>Architectures explicitly covered.</strong></p>
+<ul>
+  <li><strong>LeNet.</strong> Early conv-pool stack with average pooling and carefully structured partial connections in deeper conv layers.</li>
+  <li><strong>AlexNet.</strong> <code>11x11</code> first-layer filters with stride <code>4</code>, ReLU, local response normalization, overlapping pooling, dropout, data augmentation, and a split across two GPUs.</li>
+  <li><strong>ZFNet.</strong> Uses deconvnet-style visualization to understand feature maps; improves AlexNet by reducing first-layer stride and filter size.</li>
+  <li><strong>VGGNet.</strong> Depth increase via many stacked small convolutions, illustrated in the VGG-16 diagram.</li>
+  <li><strong>GoogLeNet.</strong> Uses <code>1x1</code> reductions and inception modules to grow depth/width while keeping parameter count controlled; auxiliary classifiers support gradient flow during training.</li>
+  <li><strong>ResNet.</strong> Adds shortcut connections to make very deep optimization easier without extra parameters.</li>
+</ul>
+<p><strong>Illustrative comparison from the lecture lab slide.</strong></p>
+<p>A logistic network improves to a ReLU MLP, which improves again to a simple convolutional network on MNIST. This is used to justify the architecture, not just to report scores.</p>
+
+          </section>
+          <section class="panel">
+            <h2>Distinctions and Comparisons</h2>
+            <ul>
+  <li><strong>Dense vs convolution.</strong> Dense layers have all-to-all, location-specific weights; convolution layers are sparse and share weights across space.</li>
+  <li><strong>Convolution vs pooling.</strong> Convolution has trainable filters and mixes information across depth; pooling has no trainable parameters and acts independently on each feature map.</li>
+  <li><strong>Average pooling vs max-pooling.</strong> Average pooling is historically common; max-pooling is presented as more common in practice and better for presence detection.</li>
+  <li><strong>Flatten vs learned layer.</strong> Flatten only reshapes the tensor; it does not change values and introduces no parameters.</li>
+  <li><strong>Architecture signatures.</strong> AlexNet -> two GPUs and ReLU-era scaling; ZFNet -> deconvnet-driven inspection; GoogLeNet -> <code>1x1</code> reduction and inception; ResNet -> shortcut connections.</li>
+</ul>
+
+          </section>
+          <section class="panel">
+            <h2>Exam-Oriented Understanding</h2>
+            <ul>
+  <li>When justifying CNN over MLP for images, mention both spatial structure and parameter efficiency.</li>
+  <li>For parameter-count comparisons, the lecture's ranking is conceptually clear: dense layers have the most parameters, convolution fewer because of sparsity and sharing, pooling none.</li>
+  <li>For convolution versus pooling, specify that convolution filters span the full input depth while pooling acts on each feature map separately.</li>
+  <li>For flatten, say "reshape only" and "no trainable parameters".</li>
+  <li>For architecture-matching questions, connect each name to the design idea rather than trying to memorize disconnected trivia.</li>
+</ul>
+
+          </section>
+          <section class="panel">
+            <h2>Source References</h2>
+            <ul class="source-list">
+<li><strong>Deep Learning Lecture 3</strong> (<a href="../2026_DL_3.pdf"><code>2026_DL_3.pdf</code></a>), slides 7-31: Convolution operator, hyperparameters, zero-padding, sparse connectivity, pooling, canonical CNN pipeline.</li>
+<li><strong>Deep Learning Lecture 3</strong> (<a href="../2026_DL_3.pdf"><code>2026_DL_3.pdf</code></a>), slides 33-47: Data preprocessing, data augmentation, noise-based regularization, CNN backpropagation, MNIST example networks.</li>
+<li><strong>Deep Learning Lecture 3</strong> (<a href="../2026_DL_3.pdf"><code>2026_DL_3.pdf</code></a>), slides 56-120: Datasets and architecture gallery: LeNet, AlexNet, ZFNet, VGGNet, GoogLeNet, ResNet.</li>
+</ul>
+<div class="source-note">Only lecture PDFs are used as content sources here. The sample exam is used only to choose emphasis and exam-answer style.</div>
+          </section>
+          <section class="panel">
+            <h2>Relevant Exam Alignment</h2>
+            <p>The sample exam asks exactly the kinds of questions this chapter prepares for: why CNNs fit image classification better than MLPs, dense-versus-conv-versus-pooling parameter comparisons, convolution-versus-pooling distinctions, flatten-layer role, and signature features of famous CNN families.</p>
+<p>One important fidelity note: the provided lecture PDFs clearly cover LeNet, AlexNet, ZFNet, VGGNet, GoogLeNet, and ResNet. They do <em>not</em> explicitly cover Xception, YOLO, or segmentation/object-detection pipelines in the available material, so this synthesis stays within what is actually present in the lectures.</p>
+
+          </section>
+        </div>
+        <div class="chapter-nav">
+          <a class="nav-pill" href="04-deep-learning-training-hyperparameters-and-regularization.html">&larr; DL Training and Regularization</a>
+          <a class="nav-pill" href="index.html">Back to Index</a>
+          <a class="nav-pill" href="06-recurrent-neural-networks-and-embeddings.html">RNNs and Embeddings &rarr;</a>
+        </div>
+
+            <footer>
+              Built locally from the PDFs in this folder. Lecture chapters use the lecture PDFs as their content source. The exam recap and quiz pages use the local exam PDFs for question wording, correction guidance, and emphasis, with non-lecture-backed material explicitly flagged.
+            </footer>
+          </main>
+        </body>
+        </html>

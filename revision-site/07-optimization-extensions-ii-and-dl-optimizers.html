@@ -1,0 +1,156 @@
+<!doctype html>
+        <html lang="en">
+        <head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1">
+          <title>Optimization Extensions II and Deep-Learning Optimizers</title>
+          <link rel="stylesheet" href="styles.css">
+          <script>
+            window.MathJax = {
+              tex: {
+                inlineMath: [['\\(', '\\)']],
+                displayMath: [['\\[', '\\]']]
+              },
+              options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+              }
+            };
+          </script>
+          <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        </head>
+        <body>
+          <main class="page">
+            <header class="hero">
+              <p class="eyebrow">MAP545 Revision Site</p>
+              <h1>Optimization Extensions II and Deep-Learning Optimizers</h1>
+              <p class="subtitle">Optimization Extensions II</p>
+              <nav class="top-nav">
+                <a class="nav-pill" href="index.html">Index</a>
+<a class="nav-pill" href="01-optimization-foundations-and-basic-descent.html">01. Optimization Foundations</a>
+<a class="nav-pill" href="02-deep-learning-foundations.html">02. DL Foundations</a>
+<a class="nav-pill" href="03-optimization-extensions-i.html">03. Optimization Extensions I</a>
+<a class="nav-pill" href="04-deep-learning-training-hyperparameters-and-regularization.html">04. DL Training and Regularization</a>
+<a class="nav-pill" href="05-convolutional-neural-networks.html">05. CNNs</a>
+<a class="nav-pill" href="06-recurrent-neural-networks-and-embeddings.html">06. RNNs and Embeddings</a>
+<a class="nav-pill active" href="07-optimization-extensions-ii-and-dl-optimizers.html">07. Optimization Extensions II</a>
+<a class="nav-pill" href="exam-recap.html">Exam Recap</a>
+<a class="nav-pill" href="quiz-trainer.html">Quiz Trainer</a>
+              </nav>
+            </header>
+            <div class="chapter-nav">
+          <a class="nav-pill" href="06-recurrent-neural-networks-and-embeddings.html">&larr; RNNs and Embeddings</a>
+          <a class="nav-pill" href="index.html">Back to Index</a>
+          <a class="nav-pill" href="index.html">Index &rarr;</a>
+        </div>
+        <div class="sections">
+          <section class="panel">
+            <h2>Chapter Overview</h2>
+            <p>This final optimization chapter finishes the taxonomy with coordinate methods, adaptive step-size ideas, and the optimizer recipes used in deep-learning libraries. It also includes the wrap-up perspective on why modern deep-learning optimizers combine several ingredients at once.</p>
+<p>It matters because the course stops treating optimizers as purely theoretical objects and starts comparing them as practical engineering compromises: stochasticity, coordinate dependence, momentum, adaptivity, and acceptable low precision.</p>
+<p>The key message is that optimizer design is compositional. Adagrad, RMSprop, and Adam are not magical black boxes: they are stochastic gradient methods equipped with coordinate-dependent adaptive scaling, and sometimes momentum.</p>
+
+          </section>
+          <section class="panel">
+            <h2>Important Definitions</h2>
+            <ul>
+  <li><strong>Coordinate method.</strong> Optimization method updating only one coordinate or one coordinate-wise scaled component at a time.</li>
+  <li><strong>Coordinate-dependent step size (CDSS).</strong> Use a separate step size for each coordinate.</li>
+  <li><strong>Coordinate gradient descent (CGD).</strong> Randomly sample one coordinate and update only that coordinate according to the partial derivative.</li>
+  <li><strong>Exact coordinate descent (ECD).</strong> Update one coordinate by minimizing exactly along that coordinate direction.</li>
+  <li><strong>Polyak step size.</strong> Adaptive step size based on the current objective gap and gradient norm.</li>
+  <li><strong>Barzilai-Borwein step size.</strong> Adaptive step size based on the last displacement and the last gradient difference.</li>
+  <li><strong>Adagrad.</strong> Coordinate-dependent stochastic method with cumulative squared gradients in the denominator.</li>
+  <li><strong>RMSprop.</strong> Adagrad-style method replacing cumulative sums by an exponential moving average.</li>
+  <li><strong>Adam.</strong> RMSprop-like second-moment adaptation plus an exponential moving average of the gradients themselves, i.e. momentum.</li>
+</ul>
+
+          </section>
+          <section class="panel">
+            <h2>Key Concepts and Intuition</h2>
+            <ul>
+  <li><strong>Coordinate methods lower the cost of one iteration.</strong> The lecture compares them to GD by emphasizing that a coordinate update can be roughly <code>d</code> times cheaper while still following a meaningful descent direction.</li>
+  <li><strong>Adaptivity estimates local curvature without Hessians.</strong> Polyak and Barzilai-Borwein are both motivated by wanting larger, less pessimistic step sizes than the universal <code>1/L</code>.</li>
+  <li><strong>Deep-learning optimizers aim at low-to-medium precision efficiently.</strong> The lecture's summary slide explicitly classifies Adagrad, RMSprop, and Adam as stochastic, coordinate-dependent, adaptive, and suited to low precision.</li>
+  <li><strong>Optimizer recipes combine ingredients.</strong> In practice one often wants stochastic gradients for scale, momentum for directional persistence, and coordinate-wise adaptation because gradient magnitudes can differ a lot across layers and parameters.</li>
+  <li><strong>Loss landscapes in deep learning justify pragmatism.</strong> The lecture ties optimizer choice to nonconvexity, scale, and the fact that training rarely requires extremely high deterministic precision.</li>
+</ul>
+
+          </section>
+          <section class="panel">
+            <h2>Mathematical Content</h2>
+            <p><strong>Coordinate methods.</strong></p>
+<div class="formula">\[\text{CDSS:} \theta_{t+1} = \theta_{t} - \eta \odot d \nabla f(\theta_{t})\]</div>
+<div class="formula">\[\text{CGD:} update only coordinate j_{t}, ( \theta_{t+1} )_{j} = ( \theta_{t} )_{j} - \eta_{j}( \nabla f(\theta_{t}) )_{j}\]</div>
+<p>The lecture motivates coordinate methods through diagonal quadratic structure: if curvature is essentially coordinate-wise, scaling coordinates separately makes immediate sense.</p>
+<div class="formula">\[\text{CGD theorem slide:} \mathbb{E}[f(\theta_{t+1}) - f(\theta^*)] \le d/(1+t) ( f(\theta_{0}) - f(\theta^*) + (1/2)\|\theta_{0} - \theta^*\|^{2}_{L} )\]</div>
+<p><strong>Polyak step size.</strong></p>
+<div class="formula">\[\eta_{t}^{PS} = 2( f(\theta_{t}) - f(\theta^*) ) / \|\nabla f(\theta_{t})\|^{2}\]</div>
+<p>The lecture emphasizes that this step size is larger than the pessimistic <code>1/L</code> but requires knowledge of the optimal function value <code>f*</code>.</p>
+<p><strong>Barzilai-Borwein step size.</strong></p>
+<div class="formula">\[\eta_{t}^{BB} = \langle \theta_{t} - \theta_{t-1}, \nabla f(\theta_{t}) - \nabla f(\theta_{t-1}) \rangle / \|\nabla f(\theta_{t}) - \nabla f(\theta_{t-1})\|^{2}\]</div>
+<p><strong>Generic deep-learning optimizer template.</strong></p>
+<div class="formula">\[\theta_{t} = \theta_{t-1} - \eta_{t} d g_{t}(\theta_{t-1}) + \beta_{t}(\theta_{t-1} - \theta_{t-2})\]</div>
+<p>This single template is used in the lecture to explain Adagrad, RMSprop, and Adam as combinations of stochastic gradients, coordinate dependence, adaptation, and sometimes momentum.</p>
+<p><strong>Adagrad.</strong></p>
+<div class="formula">\[\eta_{t} = \gamma_{0} / sqrt( \sum_{τ=1}^{t} (g_{τ}(\theta_{τ-1}))^{2} + \epsilon )\]</div>
+<p>The division is coordinate-wise. Large accumulated gradients shrink future learning rates on those coordinates.</p>
+<p><strong>RMSprop.</strong></p>
+<div class="formula">\[v_{t} = \alphav_{t-1} + (1 - \alpha)(g_{t}(\theta_{t-1}))^{2}\]</div>
+<div class="formula">\[\eta_{t}^{RMSprop} = \gamma_{0} / \sqrt{v_{t} + \epsilon}\]</div>
+<p><strong>Adam.</strong></p>
+<div class="formula">\[m_{t} = (1 - \beta_{1}) g_{t}(\theta_{t-1}) + \beta_{1} m_{t-1}\]</div>
+<div class="formula">\[v_{t} = \alphav_{t-1} + (1 - \alpha)(g_{t}(\theta_{t-1}))^{2}\]</div>
+<div class="formula">\[\theta_{t} = \theta_{t-1} - (\gamma_{0} / \sqrt{v~_{t} + \epsilon}) m~_{t}\]</div>
+<div class="formula">\[m~_{t} = m_{t} / (1 - \beta_{1}^{t}), v~_{t} = v_{t} / (1 - \alpha^{t})\]</div>
+<p>The lecture presents Adam as RMSprop plus a momentum-like first-moment estimate and bias correction.</p>
+
+          </section>
+          <section class="panel">
+            <h2>Distinctions and Comparisons</h2>
+            <ul>
+  <li><strong>Coordinate descent vs full-gradient descent.</strong> Coordinate methods reduce iteration cost and can fit anisotropic structure, but they do not use all gradient information at once.</li>
+  <li><strong>Polyak vs Barzilai-Borwein.</strong> Both are adaptive and larger than a worst-case <code>1/L</code> rule, but Polyak needs the optimal value <code>f*</code>, while BB only uses the last two iterates and gradients.</li>
+  <li><strong>Adagrad vs RMSprop.</strong> Adagrad accumulates all past squared gradients and can become too conservative; RMSprop uses a moving window through an exponential average.</li>
+  <li><strong>RMSprop vs Adam.</strong> Adam adds a momentum-style first-moment average on top of RMSprop's second-moment normalization.</li>
+  <li><strong>Theoretical optimizer taxonomy vs library names.</strong> The lecture keeps reminding that these named optimizers are combinations of more primitive design choices.</li>
+</ul>
+
+          </section>
+          <section class="panel">
+            <h2>Exam-Oriented Understanding</h2>
+            <ul>
+  <li>For adaptive methods, explain the motivation: larger local step sizes than the globally pessimistic <code>1/L</code>, not just "better in practice".</li>
+  <li>For Adam-like methods, describe the ingredients explicitly: stochastic gradients, coordinate-wise scaling, adaptivity, and momentum.</li>
+  <li>For large-scale nonconvex deep-learning problems, the lecture's practical ranking logic favors adaptive stochastic methods because they cope with scale and only low precision is typically required.</li>
+  <li>When asked to rank methods or justify fit, mention both the advantage and the drawback. Memory cost, curvature handling, dependence on <code>n</code> and <code>d</code>, and target precision all matter.</li>
+</ul>
+
+          </section>
+          <section class="panel">
+            <h2>Source References</h2>
+            <ul class="source-list">
+<li><strong>Optimization Lecture 3</strong> (<a href="../APM52445-Optimization-Lect3.pdf"><code>APM52445-Optimization-Lect3.pdf</code></a>), slides 47-54: Coordinate methods, coordinate-wise descent variants, theory and cost comparison.</li>
+<li><strong>Optimization Lecture 3</strong> (<a href="../APM52445-Optimization-Lect3.pdf"><code>APM52445-Optimization-Lect3.pdf</code></a>), slides 58-63: Adaptive step sizes, Polyak and Barzilai-Borwein heuristics.</li>
+<li><strong>Optimization Lecture 3</strong> (<a href="../APM52445-Optimization-Lect3.pdf"><code>APM52445-Optimization-Lect3.pdf</code></a>), slides 67-77: Loss landscape in deep learning, optimizer recipes in libraries, Adagrad, RMSprop, Adam, summary of deep-learning methods.</li>
+</ul>
+<div class="source-note">Only lecture PDFs are used as content sources here. The sample exam is used only to choose emphasis and exam-answer style.</div>
+          </section>
+          <section class="panel">
+            <h2>Relevant Exam Alignment</h2>
+            <p>The sample exam asks about method choice under poor conditioning, large-scale finite sums, variance reduction, and ranking of optimizers for a large nonconvex deep-learning problem. This chapter provides the vocabulary needed to justify such rankings instead of guessing them.</p>
+<p>A good answer does not stop at naming a method. It says why that method matches the regime: large <code>n</code>, large <code>d</code>, poor conditioning, moderate precision, or nonconvex deep-network training.</p>
+
+          </section>
+        </div>
+        <div class="chapter-nav">
+          <a class="nav-pill" href="06-recurrent-neural-networks-and-embeddings.html">&larr; RNNs and Embeddings</a>
+          <a class="nav-pill" href="index.html">Back to Index</a>
+          <a class="nav-pill" href="index.html">Index &rarr;</a>
+        </div>
+
+            <footer>
+              Built locally from the PDFs in this folder. Lecture chapters use the lecture PDFs as their content source. The exam recap and quiz pages use the local exam PDFs for question wording, correction guidance, and emphasis, with non-lecture-backed material explicitly flagged.
+            </footer>
+          </main>
+        </body>
+        </html>

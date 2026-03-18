@@ -1,0 +1,230 @@
+{
+  "course": "MAP545 - Deep Learning and Optimization",
+  "content_sources": [
+    "APM52445_Optimization_2026_Lect1_annot.pdf",
+    "APM52445-Optimization-Lect2.pdf",
+    "APM52445-Optimization-Lect3.pdf",
+    "2026_DL_1.pdf",
+    "2026_DL_2.pdf",
+    "2026_DL_3.pdf",
+    "2026_DL_4.pdf"
+  ],
+  "exam_question_source": "Exam_Map545.pdf",
+  "exam_guide_only": "Final Optimization.pdf",
+  "chapters": [
+    {
+      "slug": "01-optimization-foundations-and-basic-descent",
+      "title": "Optimization Foundations and Basic Descent Methods",
+      "sources": [
+        {
+          "lecture": "Optimization Lecture 1",
+          "pdf": "APM52445_Optimization_2026_Lect1_annot.pdf",
+          "slides": "17-24",
+          "topics": "From supervised machine learning to optimization, ERM motivation, optimization challenges."
+        },
+        {
+          "lecture": "Optimization Lecture 1",
+          "pdf": "APM52445_Optimization_2026_Lect1_annot.pdf",
+          "slides": "30-56",
+          "topics": "Gradients, Hessians, Taylor expansion, level sets, optimality conditions, convexity, smoothness, strong convexity, conditioning."
+        },
+        {
+          "lecture": "Optimization Lecture 2",
+          "pdf": "APM52445-Optimization-Lect2.pdf",
+          "slides": "4-17",
+          "topics": "Gradient descent intuition, grounded formulations, convex and strongly convex convergence rates."
+        },
+        {
+          "lecture": "Optimization Lecture 2",
+          "pdf": "APM52445-Optimization-Lect2.pdf",
+          "slides": "18-33",
+          "topics": "SGD motivation, unbiased gradient oracle, averaged iterate, smooth-convex rate, GD versus SGD tradeoffs."
+        }
+      ]
+    },
+    {
+      "slug": "02-deep-learning-foundations",
+      "title": "Deep Learning Foundations",
+      "sources": [
+        {
+          "lecture": "Deep Learning Lecture 1",
+          "pdf": "2026_DL_1.pdf",
+          "slides": "8-13",
+          "topics": "Supervised learning framework, losses, risk, Bayes predictor, validation."
+        },
+        {
+          "lecture": "Deep Learning Lecture 1",
+          "pdf": "2026_DL_1.pdf",
+          "slides": "29-42",
+          "topics": "Neuron, perceptron, perceptron algorithm, convergence, limits."
+        },
+        {
+          "lecture": "Deep Learning Lecture 1",
+          "pdf": "2026_DL_1.pdf",
+          "slides": "56-63",
+          "topics": "One hidden layer, logistic regression, relation to smooth classification losses."
+        },
+        {
+          "lecture": "Deep Learning Lecture 1",
+          "pdf": "2026_DL_1.pdf",
+          "slides": "71-81",
+          "topics": "Backpropagation equations and feedforward/backprop training loop."
+        },
+        {
+          "lecture": "Deep Learning Lecture 1",
+          "pdf": "2026_DL_1.pdf",
+          "slides": "84-86",
+          "topics": "Multiclass logistic regression via maximum likelihood."
+        }
+      ]
+    },
+    {
+      "slug": "03-optimization-extensions-i",
+      "title": "Optimization Extensions I: Acceleration, Variance Reduction, and Newton-Type Methods",
+      "sources": [
+        {
+          "lecture": "Optimization Lecture 2",
+          "pdf": "APM52445-Optimization-Lect2.pdf",
+          "slides": "36-46",
+          "topics": "Momentum, Heavy Ball, Nesterov acceleration, accelerated rates and interpretation."
+        },
+        {
+          "lecture": "Optimization Lecture 2",
+          "pdf": "APM52445-Optimization-Lect2.pdf",
+          "slides": "47-58",
+          "topics": "Variance reduction motivation, SAG, SVRG, theoretical comparison and hyperparameters."
+        },
+        {
+          "lecture": "Optimization Lecture 2",
+          "pdf": "APM52445-Optimization-Lect2.pdf",
+          "slides": "59-70",
+          "topics": "Newton method, local quadratic model, quadratics, quasi-Newton and BFGS summary."
+        },
+        {
+          "lecture": "Optimization Lecture 3",
+          "pdf": "APM52445-Optimization-Lect3.pdf",
+          "slides": "10-46",
+          "topics": "Recap and complementary insight on acceleration, second-order methods, and variance reduction."
+        }
+      ]
+    },
+    {
+      "slug": "04-deep-learning-training-hyperparameters-and-regularization",
+      "title": "Deep Learning Training, Hyperparameters, and Regularization",
+      "sources": [
+        {
+          "lecture": "Deep Learning Lecture 2",
+          "pdf": "2026_DL_2.pdf",
+          "slides": "31-59",
+          "topics": "Hidden-layer size, activation functions, output units, classification losses, cross-entropy."
+        },
+        {
+          "lecture": "Deep Learning Lecture 2",
+          "pdf": "2026_DL_2.pdf",
+          "slides": "62-73",
+          "topics": "Weight initialization, overfitting, bias-variance decomposition."
+        },
+        {
+          "lecture": "Deep Learning Lecture 2",
+          "pdf": "2026_DL_2.pdf",
+          "slides": "77-90",
+          "topics": "Validation, penalization, ridge regression, LASSO, sparsity."
+        },
+        {
+          "lecture": "Deep Learning Lecture 2",
+          "pdf": "2026_DL_2.pdf",
+          "slides": "92-108",
+          "topics": "Dropout, batch normalization, early stopping, additional overfitting countermeasures."
+        }
+      ]
+    },
+    {
+      "slug": "05-convolutional-neural-networks",
+      "title": "Convolutional Neural Networks",
+      "sources": [
+        {
+          "lecture": "Deep Learning Lecture 3",
+          "pdf": "2026_DL_3.pdf",
+          "slides": "7-31",
+          "topics": "Convolution operator, hyperparameters, zero-padding, sparse connectivity, pooling, canonical CNN pipeline."
+        },
+        {
+          "lecture": "Deep Learning Lecture 3",
+          "pdf": "2026_DL_3.pdf",
+          "slides": "33-47",
+          "topics": "Data preprocessing, data augmentation, noise-based regularization, CNN backpropagation, MNIST example networks."
+        },
+        {
+          "lecture": "Deep Learning Lecture 3",
+          "pdf": "2026_DL_3.pdf",
+          "slides": "56-120",
+          "topics": "Datasets and architecture gallery: LeNet, AlexNet, ZFNet, VGGNet, GoogLeNet, ResNet."
+        }
+      ]
+    },
+    {
+      "slug": "06-recurrent-neural-networks-and-embeddings",
+      "title": "Recurrent Neural Networks, Sequence Training, and Embeddings",
+      "sources": [
+        {
+          "lecture": "Deep Learning Lecture 4",
+          "pdf": "2026_DL_4.pdf",
+          "slides": "12-20",
+          "topics": "Base RNN, unfolded view, deep RNN, bi-directional RNN, recurrence equations."
+        },
+        {
+          "lecture": "Deep Learning Lecture 4",
+          "pdf": "2026_DL_4.pdf",
+          "slides": "21-45",
+          "topics": "BPTT equation, vanishing/exploding gradients, clipping, LSTM, GRU, comparison of gated models."
+        },
+        {
+          "lecture": "Deep Learning Lecture 4",
+          "pdf": "2026_DL_4.pdf",
+          "slides": "50-55",
+          "topics": "BPTT alternatives and truncated BPTT configurations."
+        },
+        {
+          "lecture": "Deep Learning Lecture 4",
+          "pdf": "2026_DL_4.pdf",
+          "slides": "57-73",
+          "topics": "1-D convolutions, WaveNet, autoencoders, one-hot encoding, embeddings, neural-network pipeline advice."
+        }
+      ]
+    },
+    {
+      "slug": "07-optimization-extensions-ii-and-dl-optimizers",
+      "title": "Optimization Extensions II and Deep-Learning Optimizers",
+      "sources": [
+        {
+          "lecture": "Optimization Lecture 3",
+          "pdf": "APM52445-Optimization-Lect3.pdf",
+          "slides": "47-54",
+          "topics": "Coordinate methods, coordinate-wise descent variants, theory and cost comparison."
+        },
+        {
+          "lecture": "Optimization Lecture 3",
+          "pdf": "APM52445-Optimization-Lect3.pdf",
+          "slides": "58-63",
+          "topics": "Adaptive step sizes, Polyak and Barzilai-Borwein heuristics."
+        },
+        {
+          "lecture": "Optimization Lecture 3",
+          "pdf": "APM52445-Optimization-Lect3.pdf",
+          "slides": "67-77",
+          "topics": "Loss landscape in deep learning, optimizer recipes in libraries, Adagrad, RMSprop, Adam, summary of deep-learning methods."
+        }
+      ]
+    }
+  ],
+  "support_pages": [
+    {
+      "slug": "exam-recap",
+      "label": "Exam Recap"
+    },
+    {
+      "slug": "quiz-trainer",
+      "label": "Quiz Trainer"
+    }
+  ]
+}

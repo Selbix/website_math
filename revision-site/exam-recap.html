@@ -1,0 +1,1586 @@
+<!doctype html>
+        <html lang="en">
+        <head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1">
+          <title>MAP545 Exam Recap and Correction Guide</title>
+          <link rel="stylesheet" href="styles.css">
+          <script>
+            window.MathJax = {
+              tex: {
+                inlineMath: [['\\(', '\\)']],
+                displayMath: [['\\[', '\\]']]
+              },
+              options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+              }
+            };
+          </script>
+          <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        </head>
+        <body>
+          <main class="page">
+            <header class="hero">
+              <p class="eyebrow">MAP545 Revision Site</p>
+              <h1>MAP545 Exam Recap and Correction Guide</h1>
+              <p class="subtitle">Question-by-question corrected recap built from the local blank exam and corrected exam, with lecture-backed explanations and scope flags.</p>
+              <nav class="top-nav">
+                <a class="nav-pill" href="index.html">Index</a>
+<a class="nav-pill" href="01-optimization-foundations-and-basic-descent.html">01. Optimization Foundations</a>
+<a class="nav-pill" href="02-deep-learning-foundations.html">02. DL Foundations</a>
+<a class="nav-pill" href="03-optimization-extensions-i.html">03. Optimization Extensions I</a>
+<a class="nav-pill" href="04-deep-learning-training-hyperparameters-and-regularization.html">04. DL Training and Regularization</a>
+<a class="nav-pill" href="05-convolutional-neural-networks.html">05. CNNs</a>
+<a class="nav-pill" href="06-recurrent-neural-networks-and-embeddings.html">06. RNNs and Embeddings</a>
+<a class="nav-pill" href="07-optimization-extensions-ii-and-dl-optimizers.html">07. Optimization Extensions II</a>
+<a class="nav-pill active" href="exam-recap.html">Exam Recap</a>
+<a class="nav-pill" href="quiz-trainer.html">Quiz Trainer</a>
+              </nav>
+            </header>
+            <div class="chapter-nav">
+          <a class="nav-pill" href="index.html">&larr; Index</a>
+          <a class="nav-pill" href="quiz-trainer.html">Go to Quiz Trainer &rarr;</a>
+        </div>
+
+        <section class="panel">
+          <h2>How To Use This Page</h2>
+          <p>This page follows the blank exam question by question, then distills the corrected exam into a cleaner revision format. Every answer is paraphrased, expanded with lecture-grounded explanation, and linked back to the relevant revision chapters.</p>
+          <p>The scope badges matter. <strong>Lecture-backed</strong> means the corrected answer is well supported by the lecture PDFs. <strong>Mixed Scope</strong> means the correction and the lectures need to be reconciled carefully. <strong>Correction-only</strong> means the corrected exam mentions material that is not clearly developed in the lecture PDFs used for the main synthesis.</p>
+        </section>
+
+        <section class="panel">
+          <h2>Recap At A Glance</h2>
+          <div class="stats-grid">
+            <div class="stat-card"><strong>33</strong>Total corrected questions</div>
+            <div class="stat-card"><strong>25</strong>Lecture-backed items</div>
+            <div class="stat-card"><strong>6</strong>Mixed-scope items</div>
+            <div class="stat-card"><strong>2</strong>Correction-only items</div>
+          </div>
+          <div class="recap-toc">
+            <a class="nav-pill" href="#q1">Q1</a><a class="nav-pill" href="#q2">Q2</a><a class="nav-pill" href="#q3">Q3</a><a class="nav-pill" href="#q4">Q4</a><a class="nav-pill" href="#q5">Q5</a><a class="nav-pill" href="#q6">Q6</a><a class="nav-pill" href="#q7">Q7</a><a class="nav-pill" href="#q8">Q8</a><a class="nav-pill" href="#q9">Q9</a><a class="nav-pill" href="#q10">Q10</a><a class="nav-pill" href="#q11">Q11</a><a class="nav-pill" href="#q12">Q12</a><a class="nav-pill" href="#q13">Q13</a><a class="nav-pill" href="#q14">Q14</a><a class="nav-pill" href="#q15">Q15</a><a class="nav-pill" href="#q16">Q16</a><a class="nav-pill" href="#q17">Q17</a><a class="nav-pill" href="#q18">Q18</a><a class="nav-pill" href="#q19">Q19</a><a class="nav-pill" href="#q20">Q20</a><a class="nav-pill" href="#q21">Q21</a><a class="nav-pill" href="#q22">Q22</a><a class="nav-pill" href="#q23">Q23</a><a class="nav-pill" href="#q24">Q24</a><a class="nav-pill" href="#q25">Q25</a><a class="nav-pill" href="#q26">Q26</a><a class="nav-pill" href="#q27">Q27</a><a class="nav-pill" href="#q28">Q28</a><a class="nav-pill" href="#q29">Q29</a><a class="nav-pill" href="#q30">Q30</a><a class="nav-pill" href="#q31">Q31</a><a class="nav-pill" href="#q32">Q32</a><a class="nav-pill" href="#q33">Q33</a>
+          </div>
+        </section>
+
+        <section class="panel"><h2>Deep Learning Questions</h2></section><div class="sections"><article class="recap-entry" id="q1">
+          <div class="entry-head">
+            <div>
+              <p class="question-number">Question 1 · Deep Learning</p>
+              <h3>Describe the operation performed by a neuron of a vintage neural network (MLP).</h3>
+            </div>
+            <div class="badge-row">
+              <span class="badge lecture-backed">Lecture-backed</span>
+            </div>
+          </div>
+          <p><strong>Correction summary.</strong> A neuron computes an affine score from the inputs, adds a bias, then applies an activation function to produce the output.</p>
+
+          <p><strong>What a full-credit answer needed.</strong></p>
+          <ul class="answer-checklist">
+<li>State that the inputs are combined linearly with weights.</li>
+<li>Mention the bias term explicitly.</li>
+<li>Finish with the activation or nonlinearity applied to the score.</li>
+</ul>
+          <p><strong>Why this answer works.</strong> This is the base computation repeated throughout MLPs. The lecture insists that a neuron is not just a weighted sum: without the bias and activation, it is only an affine map and cannot create the nonlinear behavior needed in deep networks.</p>
+          <p><strong>Key concepts you must know first.</strong></p>
+          <ul class="answer-checklist">
+<li>neuron</li>
+<li>affine map</li>
+<li>activation function</li>
+<li>layered network notation</li>
+</ul>
+          <p><strong>Relevant revision chapters.</strong></p>
+          <div class="chapter-ref-links"><a class="nav-pill" href="02-deep-learning-foundations.html">DL Foundations</a></div>
+          <p><strong>Lecture references.</strong></p>
+          <ul class="meta-list">
+<li>Deep Learning Lecture 1, slides 3-44</li>
+<li>Deep Learning Lecture 1, slides 45-91</li>
+</ul>
+          <p><strong>Correction references.</strong></p>
+          <ul class="meta-list">
+<li>Final Optimization.pdf, question 1</li>
+</ul>
+          <p><strong>Common traps.</strong></p>
+          <ul class="answer-checklist">
+<li>Do not forget the bias term.</li>
+<li>Do not describe backpropagation or training when the question only asks for the forward operation.</li>
+</ul>
+
+        </article>
+<article class="recap-entry" id="q2">
+          <div class="entry-head">
+            <div>
+              <p class="question-number">Question 2 · Deep Learning</p>
+              <h3>Describe the perceptron algorithm and give the update equation.</h3>
+            </div>
+            <div class="badge-row">
+              <span class="badge lecture-backed">Lecture-backed</span>
+            </div>
+          </div>
+          <p><strong>Correction summary.</strong> The perceptron updates a single linear classifier whenever an example is misclassified or not strictly correctly classified. The canonical update is \(w_{t+1} = w_t + y_i x_i\) when \(y_i \langle w_t, x_i \rangle \le 0\).</p>
+
+          <p><strong>What a full-credit answer needed.</strong></p>
+          <ul class="answer-checklist">
+<li>Say that the method is for a single-layer linear threshold classifier.</li>
+<li>State the condition \(y_i \langle w_t, x_i \rangle \le 0\).</li>
+<li>Write the update equation and explain that it moves toward the misclassified sample.</li>
+</ul>
+          <p><strong>Why this answer works.</strong> The course uses the perceptron as the historical bridge between linear classification and later differentiable neural methods. Its update is simple and geometric, but its limitations motivate logistic loss and multilayer training.</p>
+          <p><strong>Key concepts you must know first.</strong></p>
+          <ul class="answer-checklist">
+<li>perceptron</li>
+<li>linear separability</li>
+<li>margin intuition</li>
+<li>update rule</li>
+</ul>
+          <p><strong>Relevant revision chapters.</strong></p>
+          <div class="chapter-ref-links"><a class="nav-pill" href="02-deep-learning-foundations.html">DL Foundations</a></div>
+          <p><strong>Lecture references.</strong></p>
+          <ul class="meta-list">
+<li>Deep Learning Lecture 1, slides 3-44</li>
+<li>Deep Learning Lecture 1, slides 45-91</li>
+</ul>
+          <p><strong>Correction references.</strong></p>
+          <ul class="meta-list">
+<li>Final Optimization.pdf, question 2</li>
+</ul>
+          <p><strong>Common traps.</strong></p>
+          <ul class="answer-checklist">
+<li>Do not present the perceptron as a deep-network training algorithm.</li>
+<li>Do not omit the misclassification condition.</li>
+</ul>
+
+        </article>
+<article class="recap-entry" id="q3">
+          <div class="entry-head">
+            <div>
+              <p class="question-number">Question 3 · Deep Learning</p>
+              <h3>How can we choose the input layer and the output layer of a neural network?</h3>
+            </div>
+            <div class="badge-row">
+              <span class="badge lecture-backed">Lecture-backed</span>
+            </div>
+          </div>
+          <p><strong>Correction summary.</strong> The input layer size follows the input representation, while the output layer size and activation follow the target structure: linear for regression, sigmoid for binary outputs, softmax for multiclass outputs.</p>
+
+          <p><strong>What a full-credit answer needed.</strong></p>
+          <ul class="answer-checklist">
+<li>Tie the input dimension to the number or structure of input variables.</li>
+<li>Tie the output dimension to the prediction target.</li>
+<li>Name the matching output activation for regression, binary classification, and multiclass classification.</li>
+</ul>
+          <p><strong>Why this answer works.</strong> This question tests whether the student connects architecture to task semantics. The lecture repeatedly emphasizes that the last layer is chosen from the target type, not from arbitrary preference.</p>
+          <p><strong>Key concepts you must know first.</strong></p>
+          <ul class="answer-checklist">
+<li>input representation</li>
+<li>output unit</li>
+<li>regression vs classification</li>
+<li>softmax</li>
+</ul>
+          <p><strong>Relevant revision chapters.</strong></p>
+          <div class="chapter-ref-links"><a class="nav-pill" href="02-deep-learning-foundations.html">DL Foundations</a><a class="nav-pill" href="04-deep-learning-training-hyperparameters-and-regularization.html">DL Training and Regularization</a></div>
+          <p><strong>Lecture references.</strong></p>
+          <ul class="meta-list">
+<li>Deep Learning Lecture 1, slides 3-44</li>
+<li>Deep Learning Lecture 1, slides 45-91</li>
+<li>Deep Learning Lecture 2, slides 8-62</li>
+</ul>
+          <p><strong>Correction references.</strong></p>
+          <ul class="meta-list">
+<li>Final Optimization.pdf, question 3</li>
+</ul>
+          <p><strong>Common traps.</strong></p>
+          <ul class="answer-checklist">
+<li>Do not answer only with layer sizes; the activation must also be justified.</li>
+<li>Do not use softmax for regression or independent sigmoids as a default multiclass answer.</li>
+</ul>
+
+        </article>
+<article class="recap-entry" id="q4">
+          <div class="entry-head">
+            <div>
+              <p class="question-number">Question 4 · Deep Learning</p>
+              <h3>What is backpropagation? Describe a naive approach and explain why backpropagation improves upon it.</h3>
+            </div>
+            <div class="badge-row">
+              <span class="badge lecture-backed">Lecture-backed</span>
+            </div>
+          </div>
+          <p><strong>Correction summary.</strong> Backpropagation is an efficient recursive procedure for computing all parameter gradients in a layered network. A naive method would compute each partial derivative separately, requiring one pass per parameter, whereas backpropagation reuses shared chain-rule terms and gets the full gradient in one forward/backward sweep.</p>
+
+          <p><strong>What a full-credit answer needed.</strong></p>
+          <ul class="answer-checklist">
+<li>Define backpropagation as gradient computation, not optimization.</li>
+<li>Describe the naive per-parameter approach.</li>
+<li>Explain the computational saving from reusing intermediate derivatives.</li>
+</ul>
+          <p><strong>Why this answer works.</strong> The exam correction is explicit that calling backpropagation an optimizer should receive zero credit. The lectures frame backpropagation as the reason deep networks became trainable at scale: it organizes chain-rule reuse.</p>
+          <p><strong>Key concepts you must know first.</strong></p>
+          <ul class="answer-checklist">
+<li>backpropagation</li>
+<li>chain rule</li>
+<li>gradient computation</li>
+<li>computational complexity</li>
+</ul>
+          <p><strong>Relevant revision chapters.</strong></p>
+          <div class="chapter-ref-links"><a class="nav-pill" href="02-deep-learning-foundations.html">DL Foundations</a></div>
+          <p><strong>Lecture references.</strong></p>
+          <ul class="meta-list">
+<li>Deep Learning Lecture 1, slides 3-44</li>
+<li>Deep Learning Lecture 1, slides 45-91</li>
+</ul>
+          <p><strong>Correction references.</strong></p>
+          <ul class="meta-list">
+<li>Final Optimization.pdf, question 4</li>
+</ul>
+          <p><strong>Common traps.</strong></p>
+          <ul class="answer-checklist">
+<li>Backpropagation is not GD, SGD, Adam, or any optimizer.</li>
+<li>A vague &#x27;it is faster&#x27; answer is incomplete unless you explain reuse of shared computations.</li>
+</ul>
+
+        </article>
+<article class="recap-entry" id="q5">
+          <div class="entry-head">
+            <div>
+              <p class="question-number">Question 5 · Deep Learning</p>
+              <h3>Can we use the perceptron algorithm to train deep neural networks?</h3>
+            </div>
+            <div class="badge-row">
+              <span class="badge lecture-backed">Lecture-backed</span>
+            </div>
+          </div>
+          <p><strong>Correction summary.</strong> No. The perceptron algorithm is a single-layer, binary, linear-separability method and does not provide the multilayer differentiable training procedure needed for deep networks.</p>
+
+          <p><strong>What a full-credit answer needed.</strong></p>
+          <ul class="answer-checklist">
+<li>Say clearly that the perceptron algorithm is not for deep multilayer networks.</li>
+<li>Mention the single-layer or binary nature of the method.</li>
+<li>Mention at least one practical limitation such as lack of convergence on nonseparable data.</li>
+</ul>
+          <p><strong>Why this answer works.</strong> This is a conceptual separation question: the course uses the perceptron for historical intuition, but training deep networks requires differentiable losses plus backpropagation and gradient-based optimization.</p>
+          <p><strong>Key concepts you must know first.</strong></p>
+          <ul class="answer-checklist">
+<li>perceptron limitations</li>
+<li>deep-network training</li>
+<li>linear separability</li>
+<li>backpropagation</li>
+</ul>
+          <p><strong>Relevant revision chapters.</strong></p>
+          <div class="chapter-ref-links"><a class="nav-pill" href="02-deep-learning-foundations.html">DL Foundations</a></div>
+          <p><strong>Lecture references.</strong></p>
+          <ul class="meta-list">
+<li>Deep Learning Lecture 1, slides 3-44</li>
+<li>Deep Learning Lecture 1, slides 45-91</li>
+</ul>
+          <p><strong>Correction references.</strong></p>
+          <ul class="meta-list">
+<li>Final Optimization.pdf, question 5</li>
+</ul>
+          <p><strong>Common traps.</strong></p>
+          <ul class="answer-checklist">
+<li>Do not say &#x27;yes if the learning rate is small&#x27;.</li>
+<li>Do not confuse the perceptron update with generic SGD on differentiable networks.</li>
+</ul>
+
+        </article>
+<article class="recap-entry" id="q6">
+          <div class="entry-head">
+            <div>
+              <p class="question-number">Question 6 · Deep Learning</p>
+              <h3>What is the main benefit of using a ReLU activation function? What is the main drawback of ReLU? How can you limit this flaw?</h3>
+            </div>
+            <div class="badge-row">
+              <span class="badge lecture-backed">Lecture-backed</span>
+            </div>
+          </div>
+          <p><strong>Correction summary.</strong> ReLU is cheap, nonsaturating on the positive side, and often easier to optimize than sigmoid or tanh in hidden layers. Its main drawback is the dead-neuron problem, which can be mitigated with positive biasing or variants such as Leaky ReLU, PReLU, ELU, or Swish-like choices.</p>
+
+          <p><strong>What a full-credit answer needed.</strong></p>
+          <ul class="answer-checklist">
+<li>Mention the optimization benefit of nonsaturation on the positive side or computational simplicity.</li>
+<li>Name the dead-neuron issue.</li>
+<li>Give at least one mitigation strategy or activation variant.</li>
+</ul>
+          <p><strong>Why this answer works.</strong> The lecture recommendation is pragmatic: ReLU or Swish are strong defaults, but students must understand why ReLU replaced sigmoid in hidden layers and what can still go wrong during training.</p>
+          <p><strong>Key concepts you must know first.</strong></p>
+          <ul class="answer-checklist">
+<li>ReLU</li>
+<li>dead neurons</li>
+<li>activation choice</li>
+<li>hidden-layer optimization</li>
+</ul>
+          <p><strong>Relevant revision chapters.</strong></p>
+          <div class="chapter-ref-links"><a class="nav-pill" href="04-deep-learning-training-hyperparameters-and-regularization.html">DL Training and Regularization</a></div>
+          <p><strong>Lecture references.</strong></p>
+          <ul class="meta-list">
+<li>Deep Learning Lecture 2, slides 8-62</li>
+<li>Deep Learning Lecture 2, slides 63-124</li>
+</ul>
+          <p><strong>Correction references.</strong></p>
+          <ul class="meta-list">
+<li>Final Optimization.pdf, question 6</li>
+</ul>
+          <p><strong>Common traps.</strong></p>
+          <ul class="answer-checklist">
+<li>Do not say ReLU solves vanishing gradients completely.</li>
+<li>Do not give only the benefit or only the drawback.</li>
+</ul>
+
+        </article>
+<article class="recap-entry" id="q7">
+          <div class="entry-head">
+            <div>
+              <p class="question-number">Question 7 · Deep Learning</p>
+              <h3>Explain the vanishing gradient problem.</h3>
+            </div>
+            <div class="badge-row">
+              <span class="badge lecture-backed">Lecture-backed</span>
+            </div>
+          </div>
+          <p><strong>Correction summary.</strong> In deep feedforward networks, gradients with respect to early-layer parameters can become much smaller than those for later layers because repeated multiplication by derivatives smaller than one shrinks the signal backward through the network.</p>
+
+          <p><strong>What a full-credit answer needed.</strong></p>
+          <ul class="answer-checklist">
+<li>Locate the issue in deep layered networks.</li>
+<li>Explain that repeated derivative multiplication causes shrinkage.</li>
+<li>State the consequence: early layers learn slowly or become hard to train.</li>
+</ul>
+          <p><strong>Why this answer works.</strong> The correction expects the ANN version of vanishing gradients here. The RNN-specific version appears later and must be distinguished from this one.</p>
+          <p><strong>Key concepts you must know first.</strong></p>
+          <ul class="answer-checklist">
+<li>vanishing gradient in ANN</li>
+<li>chain rule</li>
+<li>activation derivatives</li>
+<li>training depth</li>
+</ul>
+          <p><strong>Relevant revision chapters.</strong></p>
+          <div class="chapter-ref-links"><a class="nav-pill" href="04-deep-learning-training-hyperparameters-and-regularization.html">DL Training and Regularization</a></div>
+          <p><strong>Lecture references.</strong></p>
+          <ul class="meta-list">
+<li>Deep Learning Lecture 2, slides 8-62</li>
+<li>Deep Learning Lecture 2, slides 63-124</li>
+</ul>
+          <p><strong>Correction references.</strong></p>
+          <ul class="meta-list">
+<li>Final Optimization.pdf, question 7</li>
+</ul>
+          <p><strong>Common traps.</strong></p>
+          <ul class="answer-checklist">
+<li>Do not answer with the RNN-specific time-step explanation here.</li>
+<li>Do not say the whole gradient literally becomes zero everywhere.</li>
+</ul>
+
+        </article>
+<article class="recap-entry" id="q8">
+          <div class="entry-head">
+            <div>
+              <p class="question-number">Question 8 · Deep Learning</p>
+              <h3>In which setting(s) can we use the 0-1 loss function to train a neural network?</h3>
+            </div>
+            <div class="badge-row">
+              <span class="badge lecture-backed">Lecture-backed</span>
+            </div>
+          </div>
+          <p><strong>Correction summary.</strong> Not in gradient-based neural-network training: the 0-1 loss is flat almost everywhere and therefore unusable for backpropagation-based optimization.</p>
+
+          <p><strong>What a full-credit answer needed.</strong></p>
+          <ul class="answer-checklist">
+<li>State that it cannot be used with gradient-based training.</li>
+<li>Explain that its derivative is zero or undefined almost everywhere.</li>
+<li>Connect this to why surrogate losses are introduced.</li>
+</ul>
+          <p><strong>Why this answer works.</strong> The key lecture point is not merely that 0-1 loss is inconvenient. It is incompatible with the gradient information required by backpropagation and standard optimizers.</p>
+          <p><strong>Key concepts you must know first.</strong></p>
+          <ul class="answer-checklist">
+<li>0-1 loss</li>
+<li>surrogate loss</li>
+<li>gradient-based optimization</li>
+<li>backpropagation</li>
+</ul>
+          <p><strong>Relevant revision chapters.</strong></p>
+          <div class="chapter-ref-links"><a class="nav-pill" href="04-deep-learning-training-hyperparameters-and-regularization.html">DL Training and Regularization</a></div>
+          <p><strong>Lecture references.</strong></p>
+          <ul class="meta-list">
+<li>Deep Learning Lecture 2, slides 8-62</li>
+<li>Deep Learning Lecture 2, slides 63-124</li>
+</ul>
+          <p><strong>Correction references.</strong></p>
+          <ul class="meta-list">
+<li>Final Optimization.pdf, question 8</li>
+</ul>
+          <p><strong>Common traps.</strong></p>
+          <ul class="answer-checklist">
+<li>Do not answer &#x27;for classification only&#x27;; the issue is trainability, not label type.</li>
+<li>Do not confuse evaluation metrics with training losses.</li>
+</ul>
+
+        </article>
+<article class="recap-entry" id="q9">
+          <div class="entry-head">
+            <div>
+              <p class="question-number">Question 9 · Deep Learning</p>
+              <h3>Describe the dropout procedure with details (both train and prediction steps).</h3>
+            </div>
+            <div class="badge-row">
+              <span class="badge lecture-backed">Lecture-backed</span>
+            </div>
+          </div>
+          <p><strong>Correction summary.</strong> During training, dropout samples a binary mask and sets selected neuron outputs to zero, which also zeroes the corresponding gradient flow through those units. At prediction time, the full network is used with the expected-scale correction, classically by multiplying by 1-p or using the inverted-dropout convention during training.</p>
+
+          <p><strong>What a full-credit answer needed.</strong></p>
+          <ul class="answer-checklist">
+<li>Explain the random masking at training time.</li>
+<li>Mention that dropped neurons contribute zero output and zero local gradient.</li>
+<li>Explain the train/test difference and the scaling correction.</li>
+</ul>
+          <p><strong>Why this answer works.</strong> The corrected exam is very specific about train/test distinction, so a strong answer must name both phases. The lecture treats dropout as stochastic model averaging and a practical regularizer against co-adaptation.</p>
+          <p><strong>Key concepts you must know first.</strong></p>
+          <ul class="answer-checklist">
+<li>dropout</li>
+<li>train/test behavior</li>
+<li>regularization</li>
+<li>masking</li>
+</ul>
+          <p><strong>Relevant revision chapters.</strong></p>
+          <div class="chapter-ref-links"><a class="nav-pill" href="04-deep-learning-training-hyperparameters-and-regularization.html">DL Training and Regularization</a></div>
+          <p><strong>Lecture references.</strong></p>
+          <ul class="meta-list">
+<li>Deep Learning Lecture 2, slides 8-62</li>
+<li>Deep Learning Lecture 2, slides 63-124</li>
+</ul>
+          <p><strong>Correction references.</strong></p>
+          <ul class="meta-list">
+<li>Final Optimization.pdf, question 9</li>
+</ul>
+          <p><strong>Common traps.</strong></p>
+          <ul class="answer-checklist">
+<li>Do not describe dropout as deleting weights permanently.</li>
+<li>Do not forget the prediction-time scaling or the inverted-dropout equivalent.</li>
+</ul>
+
+        </article>
+<article class="recap-entry" id="q10">
+          <div class="entry-head">
+            <div>
+              <p class="question-number">Question 10 · Deep Learning</p>
+              <h3>Give four different ways of regularizing neural networks (without explaining them).</h3>
+            </div>
+            <div class="badge-row">
+              <span class="badge lecture-backed">Lecture-backed</span>
+            </div>
+          </div>
+          <p><strong>Correction summary.</strong> Valid answers from the lectures include dropout, batch normalization, early stopping, penalization, and weight clipping.</p>
+
+          <p><strong>What a full-credit answer needed.</strong></p>
+          <ul class="answer-checklist">
+<li>List any four distinct regularization methods seen in the course.</li>
+<li>Avoid duplicates or vague phrases such as &#x27;data tricks&#x27; without a concrete method.</li>
+</ul>
+          <p><strong>Why this answer works.</strong> This looks easy but still checks whether the student has a mental map of training-time regularization tools. The lecture covers both explicit penalties and procedural regularizers.</p>
+          <p><strong>Key concepts you must know first.</strong></p>
+          <ul class="answer-checklist">
+<li>regularization</li>
+<li>dropout</li>
+<li>batch normalization</li>
+<li>early stopping</li>
+<li>penalization</li>
+</ul>
+          <p><strong>Relevant revision chapters.</strong></p>
+          <div class="chapter-ref-links"><a class="nav-pill" href="04-deep-learning-training-hyperparameters-and-regularization.html">DL Training and Regularization</a></div>
+          <p><strong>Lecture references.</strong></p>
+          <ul class="meta-list">
+<li>Deep Learning Lecture 2, slides 8-62</li>
+<li>Deep Learning Lecture 2, slides 63-124</li>
+</ul>
+          <p><strong>Correction references.</strong></p>
+          <ul class="meta-list">
+<li>Final Optimization.pdf, question 10</li>
+</ul>
+          <p><strong>Common traps.</strong></p>
+          <ul class="answer-checklist">
+<li>Do not list optimizer names as regularization methods.</li>
+<li>Do not confuse architectural choices with regularizers unless the lecture framed them that way.</li>
+</ul>
+
+        </article>
+<article class="recap-entry" id="q11">
+          <div class="entry-head">
+            <div>
+              <p class="question-number">Question 11 · Deep Learning</p>
+              <h3>We prefer to use CNN for image classification. Could we use vintage neural networks (MLP) instead? Justify.</h3>
+            </div>
+            <div class="badge-row">
+              <span class="badge lecture-backed">Lecture-backed</span>
+            </div>
+          </div>
+          <p><strong>Correction summary.</strong> Yes in principle, but MLPs ignore spatial locality and translation structure, require far more parameters, and cannot reuse the same local detector across locations the way CNNs do.</p>
+
+          <p><strong>What a full-credit answer needed.</strong></p>
+          <ul class="answer-checklist">
+<li>Say that MLPs are possible in principle.</li>
+<li>Explain the loss of spatial inductive bias.</li>
+<li>Mention parameter explosion or lack of weight sharing.</li>
+</ul>
+          <p><strong>Why this answer works.</strong> The lecture frames CNNs as a better match to image structure, not merely as a fashionable alternative. Weight sharing and local receptive fields are the decisive arguments.</p>
+          <p><strong>Key concepts you must know first.</strong></p>
+          <ul class="answer-checklist">
+<li>CNN vs MLP</li>
+<li>weight sharing</li>
+<li>spatial locality</li>
+<li>image structure</li>
+</ul>
+          <p><strong>Relevant revision chapters.</strong></p>
+          <div class="chapter-ref-links"><a class="nav-pill" href="05-convolutional-neural-networks.html">CNNs</a></div>
+          <p><strong>Lecture references.</strong></p>
+          <ul class="meta-list">
+<li>Deep Learning Lecture 3, slides 6-98</li>
+<li>Deep Learning Lecture 3, slides 99-126</li>
+</ul>
+          <p><strong>Correction references.</strong></p>
+          <ul class="meta-list">
+<li>Final Optimization.pdf, question 11</li>
+</ul>
+          <p><strong>Common traps.</strong></p>
+          <ul class="answer-checklist">
+<li>Do not answer &#x27;no&#x27; absolutely.</li>
+<li>Do not justify only with performance folklore; tie the answer to image structure and parameter count.</li>
+</ul>
+
+        </article>
+<article class="recap-entry" id="q12">
+          <div class="entry-head">
+            <div>
+              <p class="question-number">Question 12 · Deep Learning</p>
+              <h3>In a CNN, rank the following layer types from the one that involves the largest number of trainable parameters to the one that involves the smallest number of trainable parameters: Convolutional layer, Pooling layer, Dense layer. Justify.</h3>
+            </div>
+            <div class="badge-row">
+              <span class="badge lecture-backed">Lecture-backed</span>
+            </div>
+          </div>
+          <p><strong>Correction summary.</strong> The ranking is Dense &gt; Convolutional &gt; Pooling. Dense layers connect every input to every output, convolutional layers have sparse local connectivity with weight sharing, and pooling layers have no trainable parameters.</p>
+
+          <p><strong>What a full-credit answer needed.</strong></p>
+          <ul class="answer-checklist">
+<li>Give the correct ranking.</li>
+<li>Justify dense layers with full connectivity.</li>
+<li>Justify convolution with local sparse connections and shared filters.</li>
+<li>State that pooling has no trainable parameters.</li>
+</ul>
+          <p><strong>Why this answer works.</strong> This is a classic comparison question. The answer needs both ranking and structural reason, otherwise the student is only memorizing the order.</p>
+          <p><strong>Key concepts you must know first.</strong></p>
+          <ul class="answer-checklist">
+<li>dense layer</li>
+<li>convolutional layer</li>
+<li>pooling layer</li>
+<li>parameter count</li>
+</ul>
+          <p><strong>Relevant revision chapters.</strong></p>
+          <div class="chapter-ref-links"><a class="nav-pill" href="05-convolutional-neural-networks.html">CNNs</a></div>
+          <p><strong>Lecture references.</strong></p>
+          <ul class="meta-list">
+<li>Deep Learning Lecture 3, slides 6-98</li>
+<li>Deep Learning Lecture 3, slides 99-126</li>
+</ul>
+          <p><strong>Correction references.</strong></p>
+          <ul class="meta-list">
+<li>Final Optimization.pdf, question 12</li>
+</ul>
+          <p><strong>Common traps.</strong></p>
+          <ul class="answer-checklist">
+<li>Do not say pooling has &#x27;few&#x27; parameters; it has none in the lecture treatment.</li>
+<li>Do not ignore weight sharing when comparing dense and convolutional layers.</li>
+</ul>
+
+        </article>
+<article class="recap-entry" id="q13">
+          <div class="entry-head">
+            <div>
+              <p class="question-number">Question 13 · Deep Learning</p>
+              <h3>Give two differences between a convolutional layer and a pooling layer.</h3>
+            </div>
+            <div class="badge-row">
+              <span class="badge lecture-backed">Lecture-backed</span>
+            </div>
+          </div>
+          <p><strong>Correction summary.</strong> A convolutional layer has trainable filters while a pooling layer does not, and convolution spans the full input depth whereas pooling is applied independently within each feature map.</p>
+
+          <p><strong>What a full-credit answer needed.</strong></p>
+          <ul class="answer-checklist">
+<li>State the trainable-parameter difference.</li>
+<li>State the difference in how depth or channels are handled.</li>
+</ul>
+          <p><strong>Why this answer works.</strong> The lecture uses this comparison to prevent the common mistake of treating pooling as just another learned filter bank. Pooling is fixed local summarization, not learned feature extraction.</p>
+          <p><strong>Key concepts you must know first.</strong></p>
+          <ul class="answer-checklist">
+<li>convolution</li>
+<li>pooling</li>
+<li>trainable parameters</li>
+<li>channel handling</li>
+</ul>
+          <p><strong>Relevant revision chapters.</strong></p>
+          <div class="chapter-ref-links"><a class="nav-pill" href="05-convolutional-neural-networks.html">CNNs</a></div>
+          <p><strong>Lecture references.</strong></p>
+          <ul class="meta-list">
+<li>Deep Learning Lecture 3, slides 6-98</li>
+<li>Deep Learning Lecture 3, slides 99-126</li>
+</ul>
+          <p><strong>Correction references.</strong></p>
+          <ul class="meta-list">
+<li>Final Optimization.pdf, question 13</li>
+</ul>
+          <p><strong>Common traps.</strong></p>
+          <ul class="answer-checklist">
+<li>Do not compare them only by output size reduction; that misses the main conceptual difference.</li>
+<li>Do not claim pooling learns kernels.</li>
+</ul>
+
+        </article>
+<article class="recap-entry" id="q14">
+          <div class="entry-head">
+            <div>
+              <p class="question-number">Question 14 · Deep Learning</p>
+              <h3>What is the operation performed by a flatten layer? How many parameters does it contain? Where is it used in CNN?</h3>
+            </div>
+            <div class="badge-row">
+              <span class="badge lecture-backed">Lecture-backed</span>
+            </div>
+          </div>
+          <p><strong>Correction summary.</strong> Flatten reshapes a tensor-valued representation into a one-dimensional vector without changing the underlying values. It has no parameters and is typically used before dense classifier layers.</p>
+
+          <p><strong>What a full-credit answer needed.</strong></p>
+          <ul class="answer-checklist">
+<li>Describe flattening as reshaping, not feature computation.</li>
+<li>State that it has zero trainable parameters.</li>
+<li>Place it before dense layers at the end of many CNN pipelines.</li>
+</ul>
+          <p><strong>Why this answer works.</strong> The layer is easy to overlook because it is structurally simple, but the exam asks it precisely because students often confuse reshaping with learned transformation.</p>
+          <p><strong>Key concepts you must know first.</strong></p>
+          <ul class="answer-checklist">
+<li>flatten layer</li>
+<li>tensor to vector</li>
+<li>dense classifier head</li>
+</ul>
+          <p><strong>Relevant revision chapters.</strong></p>
+          <div class="chapter-ref-links"><a class="nav-pill" href="05-convolutional-neural-networks.html">CNNs</a></div>
+          <p><strong>Lecture references.</strong></p>
+          <ul class="meta-list">
+<li>Deep Learning Lecture 3, slides 6-98</li>
+<li>Deep Learning Lecture 3, slides 99-126</li>
+</ul>
+          <p><strong>Correction references.</strong></p>
+          <ul class="meta-list">
+<li>Final Optimization.pdf, question 14</li>
+</ul>
+          <p><strong>Common traps.</strong></p>
+          <ul class="answer-checklist">
+<li>Do not say flatten performs pooling or convolution.</li>
+<li>Do not assign parameters to a pure reshape operation.</li>
+</ul>
+
+        </article>
+<article class="recap-entry" id="q15">
+          <div class="entry-head">
+            <div>
+              <p class="question-number">Question 15 · Deep Learning</p>
+              <h3>Connect each neural network to one of its features: GoogLeNet, Xception, ZFNet, ResNet, AlexNet.</h3>
+            </div>
+            <div class="badge-row">
+              <span class="badge mixed">Mixed Scope</span>
+            </div>
+          </div>
+          <p><strong>Correction summary.</strong> The corrected mapping is AlexNet -&gt; split computations across two GPUs, ResNet -&gt; shortcut connections, GoogLeNet -&gt; 1x1 convolutions to reduce computation, ZFNet -&gt; deconvnet to inspect feature maps, and Xception -&gt; depthwise/spatially separated convolutions.</p>
+          <table class="comparison-table">
+  <thead>
+    <tr>
+      <th>Architecture</th>
+      <th>Feature</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>AlexNet</td><td>Split computations across two GPUs</td></tr>
+    <tr><td>ResNet</td><td>Shortcut connections</td></tr>
+    <tr><td>GoogLeNet</td><td>Use 1x1 convolutions to reduce computations</td></tr>
+    <tr><td>ZFNet</td><td>Use deconvnet to understand feature maps</td></tr>
+    <tr><td>Xception</td><td>Decompose convolution into depth-only and spatial-only parts</td></tr>
+  </tbody>
+</table>
+
+          <p><strong>What a full-credit answer needed.</strong></p>
+          <ul class="answer-checklist">
+<li>Provide the five associations correctly.</li>
+<li>Recognize that some of these are architecture signatures rather than generic CNN facts.</li>
+</ul>
+          <p><strong>Why this answer works.</strong> This is a recognition question rather than a derivation question. In the current lecture-backed synthesis, AlexNet, GoogLeNet, and ResNet are clearly covered; Xception and the exact ZFNet deconvnet emphasis are not equally explicit, so they need flagging on the recap page.</p>
+          <p><strong>Key concepts you must know first.</strong></p>
+          <ul class="answer-checklist">
+<li>CNN architecture signatures</li>
+<li>AlexNet</li>
+<li>GoogLeNet</li>
+<li>ResNet</li>
+<li>Xception</li>
+<li>ZFNet</li>
+</ul>
+          <p><strong>Relevant revision chapters.</strong></p>
+          <div class="chapter-ref-links"><a class="nav-pill" href="05-convolutional-neural-networks.html">CNNs</a></div>
+          <p><strong>Lecture references.</strong></p>
+          <ul class="meta-list">
+<li>Deep Learning Lecture 3, slides 6-98</li>
+<li>Deep Learning Lecture 3, slides 99-126</li>
+</ul>
+          <p><strong>Correction references.</strong></p>
+          <ul class="meta-list">
+<li>Final Optimization.pdf, question 15</li>
+</ul>
+          <p><strong>Common traps.</strong></p>
+          <ul class="answer-checklist">
+<li>Do not swap ResNet and GoogLeNet.</li>
+<li>Do not treat deconvnet visualization as a generic property of every CNN architecture.</li>
+</ul>
+          <div class="warning-box"><strong>Scope note.</strong> The local lecture PDFs clearly support AlexNet, GoogLeNet, and ResNet. Xception and the exact ZFNet feature are correction-side additions and should be read as exam-specific recognition items.</div>
+        </article>
+<article class="recap-entry" id="q16">
+          <div class="entry-head">
+            <div>
+              <p class="question-number">Question 16 · Deep Learning</p>
+              <h3>What is the difference between segmentation and object detection?</h3>
+            </div>
+            <div class="badge-row">
+              <span class="badge correction-only">Correction-only</span>
+            </div>
+          </div>
+          <p><strong>Correction summary.</strong> Segmentation assigns a label to each pixel, whereas object detection predicts labeled bounding boxes around objects.</p>
+
+          <p><strong>What a full-credit answer needed.</strong></p>
+          <ul class="answer-checklist">
+<li>Define segmentation at pixel level.</li>
+<li>Define detection with bounding boxes.</li>
+<li>Optionally note that segmentation is usually the finer-grained task.</li>
+</ul>
+          <p><strong>Why this answer works.</strong> This item appears in the correction but is not part of the current lecture-backed CNN synthesis. It should therefore be treated as exam-side material rather than retrofitted into the lecture content.</p>
+          <p><strong>Key concepts you must know first.</strong></p>
+          <ul class="answer-checklist">
+<li>segmentation</li>
+<li>object detection</li>
+<li>pixel-wise prediction</li>
+<li>bounding boxes</li>
+</ul>
+          <p><strong>Relevant revision chapters.</strong></p>
+          <div class="chapter-ref-links"><a class="nav-pill" href="05-convolutional-neural-networks.html">CNNs</a></div>
+          <p><strong>Lecture references.</strong></p>
+          <ul class="meta-list">
+<li>Deep Learning Lecture 3, slides 6-98</li>
+<li>Deep Learning Lecture 3, slides 99-126</li>
+</ul>
+          <p><strong>Correction references.</strong></p>
+          <ul class="meta-list">
+<li>Final Optimization.pdf, question 16</li>
+</ul>
+          <p><strong>Common traps.</strong></p>
+          <ul class="answer-checklist">
+<li>Do not say both tasks simply &#x27;classify images&#x27;.</li>
+<li>Do not confuse localization with pixel-wise labeling.</li>
+</ul>
+          <div class="warning-box"><strong>Scope note.</strong> This distinction is present in the corrected exam but not clearly developed in the lecture PDFs used for the main synthesis.</div>
+        </article>
+<article class="recap-entry" id="q17">
+          <div class="entry-head">
+            <div>
+              <p class="question-number">Question 17 · Deep Learning</p>
+              <h3>What tasks can be solved with YOLO? What is the main improvement of YOLO compared to previous algorithms?</h3>
+            </div>
+            <div class="badge-row">
+              <span class="badge correction-only">Correction-only</span>
+            </div>
+          </div>
+          <p><strong>Correction summary.</strong> The corrected answer targets object detection with bounding boxes, labels, and confidence scores. The highlighted improvement is end-to-end prediction of localization and class information in one pipeline instead of separate proposal and classification stages.</p>
+
+          <p><strong>What a full-credit answer needed.</strong></p>
+          <ul class="answer-checklist">
+<li>Identify YOLO as an object-detection method.</li>
+<li>Mention bounding boxes plus class probabilities.</li>
+<li>Explain the end-to-end improvement over older two-stage pipelines.</li>
+</ul>
+          <p><strong>Why this answer works.</strong> As with segmentation, this is correction-side exam material rather than lecture-backed course content in the current site. The recap should explain the corrected answer while clearly flagging the scope difference.</p>
+          <p><strong>Key concepts you must know first.</strong></p>
+          <ul class="answer-checklist">
+<li>YOLO</li>
+<li>object detection</li>
+<li>end-to-end pipeline</li>
+<li>bounding boxes</li>
+</ul>
+          <p><strong>Relevant revision chapters.</strong></p>
+          <div class="chapter-ref-links"><a class="nav-pill" href="05-convolutional-neural-networks.html">CNNs</a></div>
+          <p><strong>Lecture references.</strong></p>
+          <ul class="meta-list">
+<li>Deep Learning Lecture 3, slides 6-98</li>
+<li>Deep Learning Lecture 3, slides 99-126</li>
+</ul>
+          <p><strong>Correction references.</strong></p>
+          <ul class="meta-list">
+<li>Final Optimization.pdf, question 17</li>
+</ul>
+          <p><strong>Common traps.</strong></p>
+          <ul class="answer-checklist">
+<li>Do not describe YOLO as a segmentation model.</li>
+<li>Do not answer only with &#x27;it is faster&#x27; without naming the end-to-end change.</li>
+</ul>
+          <div class="warning-box"><strong>Scope note.</strong> YOLO is referenced in the corrected exam, but it is not explicitly taught in the local lecture PDFs used for the main revision synthesis.</div>
+        </article>
+<article class="recap-entry" id="q18">
+          <div class="entry-head">
+            <div>
+              <p class="question-number">Question 18 · Deep Learning</p>
+              <h3>Is it possible to consider more than one hidden layer in a RNN? Give the equation used to compute the hidden state \(h_t\) in regular RNN.</h3>
+            </div>
+            <div class="badge-row">
+              <span class="badge lecture-backed">Lecture-backed</span>
+            </div>
+          </div>
+          <p><strong>Correction summary.</strong> Yes. One can stack recurrent layers, and a standard hidden-state update is \(h_{t+1} = \tanh(W_{HH} h_t + W_{IH} x_{t+1} + b)\).</p>
+
+          <p><strong>What a full-credit answer needed.</strong></p>
+          <ul class="answer-checklist">
+<li>Say that multi-layer RNNs are possible.</li>
+<li>Distinguish the number of recurrent layers from the hidden-state dimension.</li>
+<li>Write the regular recurrent update equation.</li>
+</ul>
+          <p><strong>Why this answer works.</strong> The correction emphasizes two distinct ideas: stacking recurrent layers is allowed, and the hidden-state equation itself must be known. Leaving out the recurrence loses the core of the question.</p>
+          <p><strong>Key concepts you must know first.</strong></p>
+          <ul class="answer-checklist">
+<li>RNN recurrence</li>
+<li>hidden state</li>
+<li>stacked RNN</li>
+<li>tanh update</li>
+</ul>
+          <p><strong>Relevant revision chapters.</strong></p>
+          <div class="chapter-ref-links"><a class="nav-pill" href="06-recurrent-neural-networks-and-embeddings.html">RNNs and Embeddings</a></div>
+          <p><strong>Lecture references.</strong></p>
+          <ul class="meta-list">
+<li>Deep Learning Lecture 4, slides 3-58</li>
+<li>Deep Learning Lecture 4, slides 59-77</li>
+</ul>
+          <p><strong>Correction references.</strong></p>
+          <ul class="meta-list">
+<li>Final Optimization.pdf, question 18</li>
+</ul>
+          <p><strong>Common traps.</strong></p>
+          <ul class="answer-checklist">
+<li>Do not confuse hidden-state size with number of layers.</li>
+<li>Do not answer with an LSTM or GRU equation when regular RNN is requested.</li>
+</ul>
+
+        </article>
+<article class="recap-entry" id="q19">
+          <div class="entry-head">
+            <div>
+              <p class="question-number">Question 19 · Deep Learning</p>
+              <h3>A problem called vanishing gradient phenomenon occurs in RNN. What is it exactly?</h3>
+            </div>
+            <div class="badge-row">
+              <span class="badge lecture-backed">Lecture-backed</span>
+            </div>
+          </div>
+          <p><strong>Correction summary.</strong> In RNNs, the key issue is that contributions from early time steps in the gradient decomposition become extremely small after repeated Jacobian products, so long-term dependencies are not learned well.</p>
+
+          <p><strong>What a full-credit answer needed.</strong></p>
+          <ul class="answer-checklist">
+<li>Distinguish the recurrent version from the feedforward version.</li>
+<li>Explain that early-time contributions become negligible.</li>
+<li>Connect the effect to forgetting long-range dependencies.</li>
+</ul>
+          <p><strong>Why this answer works.</strong> The corrected exam is careful here: it does not say every gradient component is globally near zero. It says the terms linked to early sequence positions vanish inside the temporal sum/product structure.</p>
+          <p><strong>Key concepts you must know first.</strong></p>
+          <ul class="answer-checklist">
+<li>vanishing gradient in RNNs</li>
+<li>BPTT</li>
+<li>long-term dependencies</li>
+<li>repeated Jacobians</li>
+</ul>
+          <p><strong>Relevant revision chapters.</strong></p>
+          <div class="chapter-ref-links"><a class="nav-pill" href="06-recurrent-neural-networks-and-embeddings.html">RNNs and Embeddings</a></div>
+          <p><strong>Lecture references.</strong></p>
+          <ul class="meta-list">
+<li>Deep Learning Lecture 4, slides 3-58</li>
+<li>Deep Learning Lecture 4, slides 59-77</li>
+</ul>
+          <p><strong>Correction references.</strong></p>
+          <ul class="meta-list">
+<li>Final Optimization.pdf, question 19</li>
+</ul>
+          <p><strong>Common traps.</strong></p>
+          <ul class="answer-checklist">
+<li>Do not reuse the feedforward-layer explanation unchanged.</li>
+<li>Do not say the gradient is identically zero everywhere.</li>
+</ul>
+
+        </article>
+<article class="recap-entry" id="q20">
+          <div class="entry-head">
+            <div>
+              <p class="question-number">Question 20 · Deep Learning</p>
+              <h3>What is truncated backpropagation? What is the interest of using such a procedure? Give a potential drawback.</h3>
+            </div>
+            <div class="badge-row">
+              <span class="badge lecture-backed">Lecture-backed</span>
+            </div>
+          </div>
+          <p><strong>Correction summary.</strong> TBPTT breaks a long sequence into shorter subsequences, computes the loss and backpropagation on those windows, and updates recurrent parameters incrementally. It reduces computation and memory per update but worsens the ability to capture very long dependencies.</p>
+
+          <p><strong>What a full-credit answer needed.</strong></p>
+          <ul class="answer-checklist">
+<li>Define TBPTT as windowed or truncated backpropagation through time.</li>
+<li>Name the computational benefit.</li>
+<li>Name the long-term-memory drawback.</li>
+</ul>
+          <p><strong>Why this answer works.</strong> This answer is strongest when it balances both sides: TBPTT is not just an approximation trick, it is a practical response to long sequences, with a real cost in temporal credit assignment.</p>
+          <p><strong>Key concepts you must know first.</strong></p>
+          <ul class="answer-checklist">
+<li>TBPTT</li>
+<li>RNN training</li>
+<li>sequence windows</li>
+<li>long-term dependencies</li>
+</ul>
+          <p><strong>Relevant revision chapters.</strong></p>
+          <div class="chapter-ref-links"><a class="nav-pill" href="06-recurrent-neural-networks-and-embeddings.html">RNNs and Embeddings</a></div>
+          <p><strong>Lecture references.</strong></p>
+          <ul class="meta-list">
+<li>Deep Learning Lecture 4, slides 3-58</li>
+<li>Deep Learning Lecture 4, slides 59-77</li>
+</ul>
+          <p><strong>Correction references.</strong></p>
+          <ul class="meta-list">
+<li>Final Optimization.pdf, question 20</li>
+</ul>
+          <p><strong>Common traps.</strong></p>
+          <ul class="answer-checklist">
+<li>Do not define TBPTT only as &#x27;using mini-batches&#x27;.</li>
+<li>Do not ignore the drawback in a question that explicitly asks for one.</li>
+</ul>
+
+        </article>
+</div><section class="panel"><h2>Optimization Questions</h2></section><div class="sections"><article class="recap-entry" id="q21">
+          <div class="entry-head">
+            <div>
+              <p class="question-number">Question 21 · Optimization</p>
+              <h3>Describe the Stochastic Gradient Descent algorithm.</h3>
+            </div>
+            <div class="badge-row">
+              <span class="badge mixed">Mixed Scope</span>
+            </div>
+          </div>
+          <p><strong>Correction summary.</strong> SGD starts from an initial point, samples one observation or a mini-batch at each iteration, forms an unbiased gradient estimate, and updates the parameter vector with a learning-rate-scaled step in the negative estimated-gradient direction.</p>
+
+          <p><strong>What a full-credit answer needed.</strong></p>
+          <ul class="answer-checklist">
+<li>Mention random sampling of one data point or a mini-batch.</li>
+<li>State the gradient-based update rule.</li>
+<li>Mention the learning rate or step size.</li>
+</ul>
+          <p><strong>Why this answer works.</strong> The corrected exam writes a simplified update, but the lecture-backed version is the finite-sum stochastic update based on sampled gradient estimates. The recap should keep the lecture&#x27;s more precise formulation.</p>
+          <p><strong>Key concepts you must know first.</strong></p>
+          <ul class="answer-checklist">
+<li>SGD</li>
+<li>mini-batch</li>
+<li>unbiased gradient estimate</li>
+<li>learning rate</li>
+</ul>
+          <p><strong>Relevant revision chapters.</strong></p>
+          <div class="chapter-ref-links"><a class="nav-pill" href="01-optimization-foundations-and-basic-descent.html">Optimization Foundations</a></div>
+          <p><strong>Lecture references.</strong></p>
+          <ul class="meta-list">
+<li>Optimization Lecture 1, slides 17-24</li>
+<li>Optimization Lecture 1, slides 30-56</li>
+<li>Optimization Lecture 2, slides 4-33</li>
+</ul>
+          <p><strong>Correction references.</strong></p>
+          <ul class="meta-list">
+<li>Final Optimization.pdf, question 21</li>
+</ul>
+          <p><strong>Common traps.</strong></p>
+          <ul class="answer-checklist">
+<li>Do not describe SGD as using the full gradient at every step.</li>
+<li>Do not forget the role of random sampling.</li>
+</ul>
+          <div class="warning-box"><strong>Scope note.</strong> The correction gives a compact notation, but the lecture-backed explanation should make the mini-batch or stochastic-gradient estimate explicit.</div>
+        </article>
+<article class="recap-entry" id="q22">
+          <div class="entry-head">
+            <div>
+              <p class="question-number">Question 22 · Optimization</p>
+              <h3>What is the mathematical intuition behind gradient descent update? What is the main mathematical assumption required to make Gradient Descent consistent?</h3>
+            </div>
+            <div class="badge-row">
+              <span class="badge mixed">Mixed Scope</span>
+            </div>
+          </div>
+          <p><strong>Correction summary.</strong> The local first-order Taylor model shows that -grad f is the direction that decreases the linear approximation most rapidly. The corrected exam expects convexity plus differentiability language; the lecture notes also tie usable step-size guarantees to smoothness.</p>
+
+          <p><strong>What a full-credit answer needed.</strong></p>
+          <ul class="answer-checklist">
+<li>Explain the first-order or steepest-descent intuition for -grad f.</li>
+<li>Mention convexity as the global-geometry assumption highlighted in the correction.</li>
+<li>Mention differentiability, and note that smoothness is what the lecture uses for standard consistency and rate proofs.</li>
+</ul>
+          <p><strong>Why this answer works.</strong> This is one of the places where the corrected answer is shorter than the lecture treatment. A strong recap answer should reconcile them: convexity explains why local descent supports global minimization, while smoothness controls the step size and descent guarantee.</p>
+          <p><strong>Key concepts you must know first.</strong></p>
+          <ul class="answer-checklist">
+<li>gradient descent intuition</li>
+<li>Taylor approximation</li>
+<li>convexity</li>
+<li>smoothness</li>
+</ul>
+          <p><strong>Relevant revision chapters.</strong></p>
+          <div class="chapter-ref-links"><a class="nav-pill" href="01-optimization-foundations-and-basic-descent.html">Optimization Foundations</a></div>
+          <p><strong>Lecture references.</strong></p>
+          <ul class="meta-list">
+<li>Optimization Lecture 1, slides 17-24</li>
+<li>Optimization Lecture 1, slides 30-56</li>
+<li>Optimization Lecture 2, slides 4-33</li>
+</ul>
+          <p><strong>Correction references.</strong></p>
+          <ul class="meta-list">
+<li>Final Optimization.pdf, question 22</li>
+</ul>
+          <p><strong>Common traps.</strong></p>
+          <ul class="answer-checklist">
+<li>Do not state a convergence rate without assumptions.</li>
+<li>Do not reduce the answer to &#x27;because the gradient points uphill&#x27; without the linearization argument.</li>
+</ul>
+          <div class="warning-box"><strong>Scope note.</strong> The corrected answer names convexity and differentiability. The lecture material gives the fuller smoothness-based descent argument that should appear in the recap explanation.</div>
+        </article>
+<article class="recap-entry" id="q23">
+          <div class="entry-head">
+            <div>
+              <p class="question-number">Question 23 · Optimization</p>
+              <h3>If a linear-convergence bound reduces the error by \(10^{-3}\) after 200 iterations, how many more iterations are needed to reach \(10^{-9}\)?</h3>
+            </div>
+            <div class="badge-row">
+              <span class="badge lecture-backed">Lecture-backed</span>
+            </div>
+          </div>
+          <p><strong>Correction summary.</strong> If \(\rho^{200} = 10^{-3}\), then reaching \(10^{-9}\) requires \(\rho^{600} = 10^{-9}\), so the total is 600 iterations and the additional number required is 400.</p>
+
+          <p><strong>What a full-credit answer needed.</strong></p>
+          <ul class="answer-checklist">
+<li>Translate the first fact into \(\rho^{200} = 10^{-3}\).</li>
+<li>Solve \(\rho^k = 10^{-9}\) to get k = 600.</li>
+<li>Answer the actual question with 400 more iterations, not just the total.</li>
+</ul>
+          <p><strong>Why this answer works.</strong> This is a pure reasoning-pattern question about linear rates: equal iteration blocks multiply the error by equal factors. The key is to separate total iterations from additional iterations.</p>
+          <p><strong>Key concepts you must know first.</strong></p>
+          <ul class="answer-checklist">
+<li>linear convergence</li>
+<li>rate interpretation</li>
+<li>error reduction blocks</li>
+</ul>
+          <p><strong>Relevant revision chapters.</strong></p>
+          <div class="chapter-ref-links"><a class="nav-pill" href="01-optimization-foundations-and-basic-descent.html">Optimization Foundations</a><a class="nav-pill" href="03-optimization-extensions-i.html">Optimization Extensions I</a></div>
+          <p><strong>Lecture references.</strong></p>
+          <ul class="meta-list">
+<li>Optimization Lecture 1, slides 17-24</li>
+<li>Optimization Lecture 1, slides 30-56</li>
+<li>Optimization Lecture 2, slides 4-33</li>
+<li>Optimization Lecture 2, slides 34-70</li>
+</ul>
+          <p><strong>Correction references.</strong></p>
+          <ul class="meta-list">
+<li>Final Optimization.pdf, question 23</li>
+</ul>
+          <p><strong>Common traps.</strong></p>
+          <ul class="answer-checklist">
+<li>Do not answer 600 without noticing the wording &#x27;how many more&#x27;.</li>
+<li>Do not treat \(10^{-9}\) as three times smaller than \(10^{-3}\); it is a multiplicative power relation.</li>
+</ul>
+
+        </article>
+<article class="recap-entry" id="q24">
+          <div class="entry-head">
+            <div>
+              <p class="question-number">Question 24 · Optimization</p>
+              <h3>Give an algorithm (other than Gradient Descent) that provides such a linear rate for a class of functions. What is the factor rho?</h3>
+            </div>
+            <div class="badge-row">
+              <span class="badge lecture-backed">Lecture-backed</span>
+            </div>
+          </div>
+          <p><strong>Correction summary.</strong> A valid lecture-backed answer is SAG, SAGA, or SVRG on strongly convex finite-sum objectives. The corrected exam gives \(\rho = 1 - \min(\mu, 1/n)\) for the cited SAG-type rate.</p>
+
+          <p><strong>What a full-credit answer needed.</strong></p>
+          <ul class="answer-checklist">
+<li>Name a variance-reduced algorithm such as SAG, SAGA, or SVRG.</li>
+<li>State the function class: strongly convex finite-sum objectives.</li>
+<li>Give the requested contraction factor if citing the corrected SAG expression.</li>
+</ul>
+          <p><strong>Why this answer works.</strong> The point of the question is not to memorize one acronym. It is to connect linear convergence with the right algorithm family and assumptions.</p>
+          <p><strong>Key concepts you must know first.</strong></p>
+          <ul class="answer-checklist">
+<li>variance reduction</li>
+<li>SAG</li>
+<li>SVRG</li>
+<li>SAGA</li>
+<li>strong convexity</li>
+<li>linear rate</li>
+</ul>
+          <p><strong>Relevant revision chapters.</strong></p>
+          <div class="chapter-ref-links"><a class="nav-pill" href="03-optimization-extensions-i.html">Optimization Extensions I</a></div>
+          <p><strong>Lecture references.</strong></p>
+          <ul class="meta-list">
+<li>Optimization Lecture 2, slides 34-70</li>
+<li>Optimization Lecture 3, slides 1-46</li>
+</ul>
+          <p><strong>Correction references.</strong></p>
+          <ul class="meta-list">
+<li>Final Optimization.pdf, question 24</li>
+</ul>
+          <p><strong>Common traps.</strong></p>
+          <ul class="answer-checklist">
+<li>Do not give Newton here unless you also specify the setting the course used for the stated rate form.</li>
+<li>Do not omit strong convexity.</li>
+</ul>
+
+        </article>
+<article class="recap-entry" id="q25">
+          <div class="entry-head">
+            <div>
+              <p class="question-number">Question 25 · Optimization</p>
+              <h3>What is the intuition for the choice of the learning rate in SGD? What step-size sequence is typically used?</h3>
+            </div>
+            <div class="badge-row">
+              <span class="badge lecture-backed">Lecture-backed</span>
+            </div>
+          </div>
+          <p><strong>Correction summary.</strong> Because SGD uses noisy gradient estimates, the step size is decreased over time to reduce stochastic noise and stabilize convergence. The correction gives \(\gamma_t = 1/\sqrt{t}\) for smooth convex objectives and \(\gamma_t\) = \(1/t\) for strongly convex ones.</p>
+
+          <p><strong>What a full-credit answer needed.</strong></p>
+          <ul class="answer-checklist">
+<li>Explain the noise-reduction intuition for decreasing step sizes.</li>
+<li>State the typical convex schedule \(1/\sqrt{t}\).</li>
+<li>State the strongly convex schedule \(1/t\).</li>
+</ul>
+          <p><strong>Why this answer works.</strong> The lecture frames step-size decay as the price paid for stochasticity: large early steps aid progress, but smaller later steps prevent persistent noise from dominating.</p>
+          <p><strong>Key concepts you must know first.</strong></p>
+          <ul class="answer-checklist">
+<li>SGD step size</li>
+<li>stochastic noise</li>
+<li>convex vs strongly convex schedules</li>
+</ul>
+          <p><strong>Relevant revision chapters.</strong></p>
+          <div class="chapter-ref-links"><a class="nav-pill" href="01-optimization-foundations-and-basic-descent.html">Optimization Foundations</a></div>
+          <p><strong>Lecture references.</strong></p>
+          <ul class="meta-list">
+<li>Optimization Lecture 1, slides 17-24</li>
+<li>Optimization Lecture 1, slides 30-56</li>
+<li>Optimization Lecture 2, slides 4-33</li>
+</ul>
+          <p><strong>Correction references.</strong></p>
+          <ul class="meta-list">
+<li>Final Optimization.pdf, question 25</li>
+</ul>
+          <p><strong>Common traps.</strong></p>
+          <ul class="answer-checklist">
+<li>Do not give a constant step size as the textbook answer to this exam question.</li>
+<li>Do not omit the intuition behind decay.</li>
+</ul>
+
+        </article>
+<article class="recap-entry" id="q26">
+          <div class="entry-head">
+            <div>
+              <p class="question-number">Question 26 · Optimization</p>
+              <h3>What does good/bad conditioning correspond to? Give a mathematical definition of the condition number. What are the two main techniques well suited to improve convergence for a poorly conditioned convex function?</h3>
+            </div>
+            <div class="badge-row">
+              <span class="badge lecture-backed">Lecture-backed</span>
+            </div>
+          </div>
+          <p><strong>Correction summary.</strong> Poor conditioning means the curvature is very anisotropic: the largest Hessian eigenvalue is much bigger than the smallest. For smooth strongly convex problems the condition number is kappa = L / mu. The corrected exam highlights Newton&#x27;s method and momentum-based methods as the main remedies.</p>
+
+          <p><strong>What a full-credit answer needed.</strong></p>
+          <ul class="answer-checklist">
+<li>Explain conditioning geometrically or spectrally.</li>
+<li>Give the mathematical definition of the condition number.</li>
+<li>Name Newton and momentum as the two emphasized remedies.</li>
+</ul>
+          <p><strong>Why this answer works.</strong> This question checks both conceptual and algorithmic understanding. The important link is that elongated geometry slows first-order descent, which motivates curvature-aware or momentum-accelerated methods.</p>
+          <p><strong>Key concepts you must know first.</strong></p>
+          <ul class="answer-checklist">
+<li>conditioning</li>
+<li>eigenvalues</li>
+<li>condition number</li>
+<li>Newton</li>
+<li>momentum</li>
+</ul>
+          <p><strong>Relevant revision chapters.</strong></p>
+          <div class="chapter-ref-links"><a class="nav-pill" href="01-optimization-foundations-and-basic-descent.html">Optimization Foundations</a><a class="nav-pill" href="03-optimization-extensions-i.html">Optimization Extensions I</a></div>
+          <p><strong>Lecture references.</strong></p>
+          <ul class="meta-list">
+<li>Optimization Lecture 1, slides 17-24</li>
+<li>Optimization Lecture 1, slides 30-56</li>
+<li>Optimization Lecture 2, slides 4-33</li>
+<li>Optimization Lecture 2, slides 34-70</li>
+</ul>
+          <p><strong>Correction references.</strong></p>
+          <ul class="meta-list">
+<li>Final Optimization.pdf, question 26</li>
+</ul>
+          <p><strong>Common traps.</strong></p>
+          <ul class="answer-checklist">
+<li>Do not define conditioning only qualitatively without the ratio.</li>
+<li>Do not say SGD is the specific remedy for poor conditioning; the lecture emphasizes momentum or Newton-type ideas.</li>
+</ul>
+
+        </article>
+<article class="recap-entry" id="q27">
+          <div class="entry-head">
+            <div>
+              <p class="question-number">Question 27 · Optimization</p>
+              <h3>Complete the comparison table of GD and SGD for convex smooth but not strongly convex finite-sum objectives.</h3>
+            </div>
+            <div class="badge-row">
+              <span class="badge mixed">Mixed Scope</span>
+            </div>
+          </div>
+          <p><strong>Correction summary.</strong> The cleaned comparison is: rates \(1/k\) for GD and \(1/\sqrt{k}\) for SGD; per-iteration costs O(nd) for GD and O(d) for SGD; to reach precision \(n^{-1/4}\) the iteration counts are \(n^{1/4}\) for GD and \(n^{1/2}\) for SGD, giving total costs \(n^{5/4}\) d and \(n^{1/2}\) d; to reach precision \(n^{-3}\) the iteration counts are \(n^3\) for GD and \(n^6\) for SGD, giving total costs \(n^4\) d and \(n^6\) d.</p>
+          <table class="comparison-table">
+  <thead>
+    <tr>
+      <th>Quantity</th>
+      <th>GD</th>
+      <th>SGD</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Convergence rate after \(k\) iterations</td><td>\(1/k\)</td><td>\(1/\sqrt{k}\)</td></tr>
+    <tr><td>Complexity per iteration</td><td>\(O(nd)\)</td><td>\(O(d)\)</td></tr>
+    <tr><td>Iterations for precision \(n^{-1/4}\)</td><td>\(n^{1/4}\)</td><td>\(n^{1/2}\)</td></tr>
+    <tr><td>Total complexity for precision \(n^{-1/4}\)</td><td>\(n^{5/4} d\)</td><td>\(n^{1/2} d\)</td></tr>
+    <tr><td>Iterations for precision \(n^{-3}\)</td><td>\(n^3\)</td><td>\(n^6\)</td></tr>
+    <tr><td>Total complexity for precision \(n^{-3}\)</td><td>\(n^4 d\)</td><td>\(n^6 d\)</td></tr>
+  </tbody>
+</table>
+
+          <p><strong>What a full-credit answer needed.</strong></p>
+          <ul class="answer-checklist">
+<li>State both convergence rates.</li>
+<li>State both per-iteration costs.</li>
+<li>Compute the iteration and total-cost consequences at the two target precisions.</li>
+</ul>
+          <p><strong>Why this answer works.</strong> The point is to separate rate from actual computational complexity. A slower rate can still win for modest precision because its iterations are much cheaper.</p>
+          <p><strong>Key concepts you must know first.</strong></p>
+          <ul class="answer-checklist">
+<li>GD vs SGD</li>
+<li>rate vs complexity</li>
+<li>target precision</li>
+<li>finite-sum cost model</li>
+</ul>
+          <p><strong>Relevant revision chapters.</strong></p>
+          <div class="chapter-ref-links"><a class="nav-pill" href="01-optimization-foundations-and-basic-descent.html">Optimization Foundations</a></div>
+          <p><strong>Lecture references.</strong></p>
+          <ul class="meta-list">
+<li>Optimization Lecture 1, slides 17-24</li>
+<li>Optimization Lecture 1, slides 30-56</li>
+<li>Optimization Lecture 2, slides 4-33</li>
+</ul>
+          <p><strong>Correction references.</strong></p>
+          <ul class="meta-list">
+<li>Final Optimization.pdf, question 27</li>
+</ul>
+          <p><strong>Common traps.</strong></p>
+          <ul class="answer-checklist">
+<li>Do not leave the answer at the rate line only; the table is about total complexity.</li>
+<li>Do not mix the two target precision regimes.</li>
+</ul>
+          <div class="warning-box"><strong>Scope note.</strong> The raw PDF extraction of the table is messy. The recap page should render the comparison as a clean table reconstructed from the corrected exam logic.</div>
+        </article>
+<article class="recap-entry" id="q28">
+          <div class="entry-head">
+            <div>
+              <p class="question-number">Question 28 · Optimization</p>
+              <h3>How would you summarize the conclusion of the last two lines of the previous table?</h3>
+            </div>
+            <div class="badge-row">
+              <span class="badge lecture-backed">Lecture-backed</span>
+            </div>
+          </div>
+          <p><strong>Correction summary.</strong> SGD is computationally preferable for low-precision optimization, while GD becomes preferable when very high precision is needed. In machine learning, moderate precision is usually enough because the empirical objective itself is only an estimate of the true risk.</p>
+
+          <p><strong>What a full-credit answer needed.</strong></p>
+          <ul class="answer-checklist">
+<li>Contrast low-precision and high-precision regimes.</li>
+<li>Say explicitly that ML often lives in the low-to-moderate precision regime.</li>
+</ul>
+          <p><strong>Why this answer works.</strong> This question is the interpretation step after the table. The exam rewards the student who explains what the numbers mean for practice rather than repeating the numbers themselves.</p>
+          <p><strong>Key concepts you must know first.</strong></p>
+          <ul class="answer-checklist">
+<li>optimization precision</li>
+<li>GD vs SGD tradeoff</li>
+<li>statistical accuracy vs optimization accuracy</li>
+</ul>
+          <p><strong>Relevant revision chapters.</strong></p>
+          <div class="chapter-ref-links"><a class="nav-pill" href="01-optimization-foundations-and-basic-descent.html">Optimization Foundations</a></div>
+          <p><strong>Lecture references.</strong></p>
+          <ul class="meta-list">
+<li>Optimization Lecture 1, slides 17-24</li>
+<li>Optimization Lecture 1, slides 30-56</li>
+<li>Optimization Lecture 2, slides 4-33</li>
+</ul>
+          <p><strong>Correction references.</strong></p>
+          <ul class="meta-list">
+<li>Final Optimization.pdf, question 28</li>
+</ul>
+          <p><strong>Common traps.</strong></p>
+          <ul class="answer-checklist">
+<li>Do not say SGD is always better.</li>
+<li>Do not ignore the statistical-precision argument from ML.</li>
+</ul>
+
+        </article>
+<article class="recap-entry" id="q29">
+          <div class="entry-head">
+            <div>
+              <p class="question-number">Question 29 · Optimization</p>
+              <h3>What is the main idea behind Nesterov Accelerated Gradient Descent? Is it a first or second-order method?</h3>
+            </div>
+            <div class="badge-row">
+              <span class="badge lecture-backed">Lecture-backed</span>
+            </div>
+          </div>
+          <p><strong>Correction summary.</strong> Nesterov acceleration adds momentum by combining the current step with information from previous descent directions, creating a look-ahead or velocity effect. It remains a first-order method because it uses gradients, not Hessians.</p>
+
+          <p><strong>What a full-credit answer needed.</strong></p>
+          <ul class="answer-checklist">
+<li>Explain the momentum or look-ahead idea.</li>
+<li>Classify NAG as first-order.</li>
+</ul>
+          <p><strong>Why this answer works.</strong> The correction expects a sentence-level intuition, not only the update formula. Students must state both the momentum idea and the first-order classification.</p>
+          <p><strong>Key concepts you must know first.</strong></p>
+          <ul class="answer-checklist">
+<li>Nesterov acceleration</li>
+<li>momentum</li>
+<li>first-order methods</li>
+</ul>
+          <p><strong>Relevant revision chapters.</strong></p>
+          <div class="chapter-ref-links"><a class="nav-pill" href="03-optimization-extensions-i.html">Optimization Extensions I</a></div>
+          <p><strong>Lecture references.</strong></p>
+          <ul class="meta-list">
+<li>Optimization Lecture 2, slides 34-70</li>
+<li>Optimization Lecture 3, slides 1-46</li>
+</ul>
+          <p><strong>Correction references.</strong></p>
+          <ul class="meta-list">
+<li>Final Optimization.pdf, question 29</li>
+</ul>
+          <p><strong>Common traps.</strong></p>
+          <ul class="answer-checklist">
+<li>Do not call NAG a second-order method.</li>
+<li>Do not say only &#x27;it is faster&#x27; without the momentum intuition.</li>
+</ul>
+
+        </article>
+<article class="recap-entry" id="q30">
+          <div class="entry-head">
+            <div>
+              <p class="question-number">Question 30 · Optimization</p>
+              <h3>What is the intuition behind variance-reduced algorithms? Give an example and describe it.</h3>
+            </div>
+            <div class="badge-row">
+              <span class="badge mixed">Mixed Scope</span>
+            </div>
+          </div>
+          <p><strong>Correction summary.</strong> Variance-reduced methods reuse previously computed gradient information to reduce stochastic noise while keeping per-iteration cost close to stochastic methods. Valid examples in the lectures include SAG, SAGA, and SVRG.</p>
+
+          <p><strong>What a full-credit answer needed.</strong></p>
+          <ul class="answer-checklist">
+<li>Explain that the goal is to reduce the variance of stochastic gradients.</li>
+<li>Name a valid algorithm such as SAG, SAGA, or SVRG.</li>
+<li>Describe at a high level how past or reference gradients are reused.</li>
+</ul>
+          <p><strong>Why this answer works.</strong> A complete answer must connect the algorithm family to the problem it solves: noisy stochastic directions in finite-sum optimization. The correction is short here, so the recap should add lecture-grounded algorithm intuition.</p>
+          <p><strong>Key concepts you must know first.</strong></p>
+          <ul class="answer-checklist">
+<li>variance reduction</li>
+<li>gradient memory</li>
+<li>finite-sum optimization</li>
+<li>SAG</li>
+<li>SVRG</li>
+<li>SAGA</li>
+</ul>
+          <p><strong>Relevant revision chapters.</strong></p>
+          <div class="chapter-ref-links"><a class="nav-pill" href="03-optimization-extensions-i.html">Optimization Extensions I</a></div>
+          <p><strong>Lecture references.</strong></p>
+          <ul class="meta-list">
+<li>Optimization Lecture 2, slides 34-70</li>
+<li>Optimization Lecture 3, slides 1-46</li>
+</ul>
+          <p><strong>Correction references.</strong></p>
+          <ul class="meta-list">
+<li>Final Optimization.pdf, question 30</li>
+</ul>
+          <p><strong>Common traps.</strong></p>
+          <ul class="answer-checklist">
+<li>Do not describe variance reduction as momentum.</li>
+<li>Do not name an algorithm without stating how it uses stored or reference gradient information.</li>
+</ul>
+          <div class="warning-box"><strong>Scope note.</strong> The corrected exam says &#x27;see course for the algorithm&#x27;. The recap should fill that gap with a lecture-grounded high-level description.</div>
+        </article>
+<article class="recap-entry" id="q31">
+          <div class="entry-head">
+            <div>
+              <p class="question-number">Question 31 · Optimization</p>
+              <h3>Give one advantage and one drawback of SVRG compared to SAG.</h3>
+            </div>
+            <div class="badge-row">
+              <span class="badge lecture-backed">Lecture-backed</span>
+            </div>
+          </div>
+          <p><strong>Correction summary.</strong> SVRG uses much less memory than SAG because it does not store one gradient per sample, but it pays a higher computational price per update because it uses two gradient evaluations around the reference-point correction.</p>
+
+          <p><strong>What a full-credit answer needed.</strong></p>
+          <ul class="answer-checklist">
+<li>Give the memory advantage of SVRG.</li>
+<li>Give the cost-per-update drawback relative to SAG.</li>
+</ul>
+          <p><strong>Why this answer works.</strong> This question tests whether the student can compare two methods in the same family by concrete computational tradeoffs rather than abstract praise.</p>
+          <p><strong>Key concepts you must know first.</strong></p>
+          <ul class="answer-checklist">
+<li>SVRG</li>
+<li>SAG</li>
+<li>memory complexity</li>
+<li>per-iteration cost</li>
+</ul>
+          <p><strong>Relevant revision chapters.</strong></p>
+          <div class="chapter-ref-links"><a class="nav-pill" href="03-optimization-extensions-i.html">Optimization Extensions I</a></div>
+          <p><strong>Lecture references.</strong></p>
+          <ul class="meta-list">
+<li>Optimization Lecture 2, slides 34-70</li>
+<li>Optimization Lecture 3, slides 1-46</li>
+</ul>
+          <p><strong>Correction references.</strong></p>
+          <ul class="meta-list">
+<li>Final Optimization.pdf, question 31</li>
+</ul>
+          <p><strong>Common traps.</strong></p>
+          <ul class="answer-checklist">
+<li>Do not compare them only by convergence rate.</li>
+<li>Do not forget which method stores a gradient table.</li>
+</ul>
+
+        </article>
+<article class="recap-entry" id="q32">
+          <div class="entry-head">
+            <div>
+              <p class="question-number">Question 32 · Optimization</p>
+              <h3>Give the update equation in Newton&#x27;s method. What happens when this method is applied to quadratic functions?</h3>
+            </div>
+            <div class="badge-row">
+              <span class="badge lecture-backed">Lecture-backed</span>
+            </div>
+          </div>
+          <p><strong>Correction summary.</strong> Newton&#x27;s update is \(w_{t+1} = w_t - (\nabla^2 f(w_t))^{-1} \nabla f(w_t)\). For quadratic objectives with positive-definite Hessian, the local quadratic model is exact, so Newton reaches the minimizer in one step from any starting point where the Hessian is invertible.</p>
+
+          <p><strong>What a full-credit answer needed.</strong></p>
+          <ul class="answer-checklist">
+<li>Write the Newton update equation.</li>
+<li>State the one-step property on quadratic objectives.</li>
+<li>Justify it by the exactness of the quadratic model or constant Hessian.</li>
+</ul>
+          <p><strong>Why this answer works.</strong> The exam correction works out the quadratic case explicitly. A strong answer on the recap page should preserve the logic: exact curvature makes the Newton step solve the problem immediately.</p>
+          <p><strong>Key concepts you must know first.</strong></p>
+          <ul class="answer-checklist">
+<li>Newton&#x27;s method</li>
+<li>Hessian inverse</li>
+<li>quadratic objective</li>
+<li>one-step convergence</li>
+</ul>
+          <p><strong>Relevant revision chapters.</strong></p>
+          <div class="chapter-ref-links"><a class="nav-pill" href="03-optimization-extensions-i.html">Optimization Extensions I</a></div>
+          <p><strong>Lecture references.</strong></p>
+          <ul class="meta-list">
+<li>Optimization Lecture 2, slides 34-70</li>
+<li>Optimization Lecture 3, slides 1-46</li>
+</ul>
+          <p><strong>Correction references.</strong></p>
+          <ul class="meta-list">
+<li>Final Optimization.pdf, question 32</li>
+</ul>
+          <p><strong>Common traps.</strong></p>
+          <ul class="answer-checklist">
+<li>Do not omit the Hessian inverse.</li>
+<li>Do not claim one-step convergence for arbitrary nonquadratic objectives.</li>
+</ul>
+
+        </article>
+<article class="recap-entry" id="q33">
+          <div class="entry-head">
+            <div>
+              <p class="question-number">Question 33 · Optimization</p>
+              <h3>Interpret the finite-sum objective in machine learning, give a concrete large-scale nonconvex nonsmooth example, then rank LBFGS, RMSprop, and SAGA for that regime.</h3>
+            </div>
+            <div class="badge-row">
+              <span class="badge mixed">Mixed Scope</span>
+            </div>
+          </div>
+          <p><strong>Correction summary.</strong> The functions \(f_i\) correspond to the loss contributions of individual observations. A natural example is training a deep neural network with many parameters on a large data set, giving large d, large n, nonconvexity, and nonsmoothness with ReLU-type components. Under that regime, the corrected exam&#x27;s ranking is RMSprop first, SAGA second, and LBFGS third, with the rationale that adaptive stochastic methods fit large-scale deep training better than memory-heavy or second-order-style methods.</p>
+          <table class="comparison-table">
+  <thead>
+    <tr>
+      <th>Method</th>
+      <th>Main advantage in the stated regime</th>
+      <th>Main drawback in the stated regime</th>
+      <th>Correction ranking</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>RMSprop</td><td>Adaptive stochastic steps fit large nonconvex deep-learning training.</td><td>Still heuristic and not a finite-sum variance-reduced method.</td><td>1</td></tr>
+    <tr><td>SAGA</td><td>Variance reduction is useful on large finite sums.</td><td>Less natural when d is huge and the deep objective is nonconvex/nonsmooth.</td><td>2</td></tr>
+    <tr><td>LBFGS</td><td>Useful curvature approximation on smaller smooth problems.</td><td>Memory and line-search style cost are poorly matched to the stated large-scale regime.</td><td>3</td></tr>
+  </tbody>
+</table>
+
+          <p><strong>What a full-credit answer needed.</strong></p>
+          <ul class="answer-checklist">
+<li>Identify \(f_i\) as the loss attached to the i-th observation.</li>
+<li>Give a concrete example with large n and d, plus nonconvex and nonsmooth structure.</li>
+<li>Rank the three methods and justify the ranking by regime fit, not by generic prestige.</li>
+</ul>
+          <p><strong>Why this answer works.</strong> This is the most synthesis-heavy question in the exam. The ranking is scenario-dependent: the correction&#x27;s order makes sense for large-scale deep learning, but the recap should state clearly that the justification matters more than pretending the ranking is universal.</p>
+          <p><strong>Key concepts you must know first.</strong></p>
+          <ul class="answer-checklist">
+<li>finite-sum objectives</li>
+<li>deep-learning optimization regime</li>
+<li>LBFGS</li>
+<li>RMSprop</li>
+<li>SAGA</li>
+<li>algorithm selection</li>
+</ul>
+          <p><strong>Relevant revision chapters.</strong></p>
+          <div class="chapter-ref-links"><a class="nav-pill" href="01-optimization-foundations-and-basic-descent.html">Optimization Foundations</a><a class="nav-pill" href="03-optimization-extensions-i.html">Optimization Extensions I</a><a class="nav-pill" href="07-optimization-extensions-ii-and-dl-optimizers.html">Optimization Extensions II</a></div>
+          <p><strong>Lecture references.</strong></p>
+          <ul class="meta-list">
+<li>Optimization Lecture 1, slides 17-24</li>
+<li>Optimization Lecture 2, slides 34-70</li>
+<li>Optimization Lecture 3, slides 47-77</li>
+</ul>
+          <p><strong>Correction references.</strong></p>
+          <ul class="meta-list">
+<li>Final Optimization.pdf, question 33</li>
+</ul>
+          <p><strong>Common traps.</strong></p>
+          <ul class="answer-checklist">
+<li>Do not define \(f_i\) as a feature or a neuron.</li>
+<li>Do not present the ranking as universal across all optimization problems.</li>
+</ul>
+          <div class="warning-box"><strong>Scope note.</strong> The corrected ranking is best understood as a deep-learning-regime ranking. The recap page should make the regime assumption explicit rather than presenting a context-free ordering.</div>
+        </article>
+</div>
+
+        <div class="chapter-nav">
+          <a class="nav-pill" href="index.html">&larr; Index</a>
+          <a class="nav-pill" href="quiz-trainer.html">Go to Quiz Trainer &rarr;</a>
+        </div>
+
+            <footer>
+              Built locally from the PDFs in this folder. Lecture chapters use the lecture PDFs as their content source. The exam recap and quiz pages use the local exam PDFs for question wording, correction guidance, and emphasis, with non-lecture-backed material explicitly flagged.
+            </footer>
+          </main>
+        </body>
+        </html>

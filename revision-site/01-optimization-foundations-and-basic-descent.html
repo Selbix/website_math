@@ -1,0 +1,157 @@
+<!doctype html>
+        <html lang="en">
+        <head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1">
+          <title>Optimization Foundations and Basic Descent Methods</title>
+          <link rel="stylesheet" href="styles.css">
+          <script>
+            window.MathJax = {
+              tex: {
+                inlineMath: [['\\(', '\\)']],
+                displayMath: [['\\[', '\\]']]
+              },
+              options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+              }
+            };
+          </script>
+          <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        </head>
+        <body>
+          <main class="page">
+            <header class="hero">
+              <p class="eyebrow">MAP545 Revision Site</p>
+              <h1>Optimization Foundations and Basic Descent Methods</h1>
+              <p class="subtitle">Optimization Foundations</p>
+              <nav class="top-nav">
+                <a class="nav-pill" href="index.html">Index</a>
+<a class="nav-pill active" href="01-optimization-foundations-and-basic-descent.html">01. Optimization Foundations</a>
+<a class="nav-pill" href="02-deep-learning-foundations.html">02. DL Foundations</a>
+<a class="nav-pill" href="03-optimization-extensions-i.html">03. Optimization Extensions I</a>
+<a class="nav-pill" href="04-deep-learning-training-hyperparameters-and-regularization.html">04. DL Training and Regularization</a>
+<a class="nav-pill" href="05-convolutional-neural-networks.html">05. CNNs</a>
+<a class="nav-pill" href="06-recurrent-neural-networks-and-embeddings.html">06. RNNs and Embeddings</a>
+<a class="nav-pill" href="07-optimization-extensions-ii-and-dl-optimizers.html">07. Optimization Extensions II</a>
+<a class="nav-pill" href="exam-recap.html">Exam Recap</a>
+<a class="nav-pill" href="quiz-trainer.html">Quiz Trainer</a>
+              </nav>
+            </header>
+            <div class="chapter-nav">
+          <a class="nav-pill" href="index.html">&larr; Index</a>
+          <a class="nav-pill" href="index.html">Back to Index</a>
+          <a class="nav-pill" href="02-deep-learning-foundations.html">DL Foundations &rarr;</a>
+        </div>
+        <div class="sections">
+          <section class="panel">
+            <h2>Chapter Overview</h2>
+            <p>This chapter establishes the optimization language used throughout the course: objective functions, gradients, Hessians, level sets, convexity assumptions, conditioning, and the first two baseline descent procedures. It is the point where the machine-learning training problem is explicitly rewritten as an optimization problem.</p>
+<p>It matters because every later optimizer is described as a modification of these baseline ideas. It also connects directly to deep learning: backpropagation computes gradients, while the optimization chapters explain what is done with these gradients and why some problems are easier than others.</p>
+<p>The main storyline is simple: local information about a function is all we can afford in high dimension, so we need assumptions that make this local information globally useful. Convexity, smoothness, and strong convexity are the course's main regularity assumptions for that purpose.</p>
+
+          </section>
+          <section class="panel">
+            <h2>Important Definitions</h2>
+            <ul>
+  <li><strong>Optimization problem.</strong> Find a minimizer or maximizer of a function over a feasible set. In the lecture language, optimization is "finding the minimal (maximal) value of a function over a set".</li>
+  <li><strong>Empirical risk minimization (ERM).</strong> In supervised learning, the objective often has the finite-sum form <code>f(&theta;) = (1/n) &sum;<sub>i=1</sub><sup>n</sup> f<sub>i</sub>(&theta;)</code>, where each <code>f<sub>i</sub></code> is the loss contribution of one observation.</li>
+  <li><strong>Gradient.</strong> For a differentiable function <code>f : R<sup>d</sup> -&gt; R</code>, the gradient <code>&nabla;f(&theta;)</code> is the vector of partial derivatives and gives the steepest increase direction.</li>
+  <li><strong>Hessian.</strong> <code>&nabla;<sup>2</sup>f(&theta;)</code> is the matrix of second-order partial derivatives and captures local curvature.</li>
+  <li><strong>Level set.</strong> <code>C<sub>c</sub> = {&theta; : f(&theta;) = c}</code>. Level sets are the main geometric way to read a function in dimension at least two.</li>
+  <li><strong>Critical point.</strong> A point where the gradient is zero. It is a necessary condition for a local extremum, but not every critical point is a minimum.</li>
+  <li><strong>Convexity.</strong> A function is convex if its graph lies below the line segment joining any two points, equivalently if it stays above all of its tangents, equivalently if its Hessian is positive semidefinite when twice differentiable.</li>
+  <li><strong><code>L</code>-smoothness.</strong> <code>f</code> is <code>L</code>-smooth when its gradient is <code>L</code>-Lipschitz. This gives a global quadratic upper bound around each point.</li>
+  <li><strong><code>&mu;</code>-strong convexity.</strong> <code>f</code> is strongly convex when it dominates its tangent plus a quadratic term. This forces a unique minimizer and enables linear convergence rates for gradient descent.</li>
+  <li><strong>Condition number.</strong> For an <code>L</code>-smooth, <code>&mu;</code>-strongly convex function, <code>&kappa; = L / &mu;</code>. A large condition number means highly anisotropic curvature and a harder optimization problem.</li>
+  <li><strong>Gradient descent (GD).</strong> Deterministic first-order method using the full gradient at each step.</li>
+  <li><strong>Stochastic gradient descent (SGD).</strong> First-order method replacing the full gradient with a random gradient estimate based on one sample or a mini-batch.</li>
+</ul>
+
+          </section>
+          <section class="panel">
+            <h2>Key Concepts and Intuition</h2>
+            <ul>
+  <li><strong>Local information is the only scalable information.</strong> In high dimension, plotting or exhaustively searching the objective is impossible. The course therefore starts from derivatives, Taylor expansion, and geometry of level sets.</li>
+  <li><strong>The gradient is geometric, not just algebraic.</strong> It points toward the steepest increase and is orthogonal to level sets. This explains why <code>-&nabla;f</code> is the canonical local descent direction.</li>
+  <li><strong>Regularity assumptions tell you how trustworthy local information is.</strong> Convexity says tangent information is globally informative from below; smoothness says a quadratic upper bound exists from above; strong convexity adds coercive curvature that prevents flat wandering.</li>
+  <li><strong>Conditioning is a speed issue.</strong> Poorly conditioned level sets are elongated: one direction varies quickly, another slowly. Vanilla gradient descent then zig-zags and needs many iterations.</li>
+  <li><strong>Machine-learning objectives create scale tension.</strong> When <code>n</code> and <code>d</code> are large, the full gradient can be too expensive. This is the motivation for SGD: accept noise to reduce per-iteration cost.</li>
+</ul>
+
+          </section>
+          <section class="panel">
+            <h2>Mathematical Content</h2>
+            <p><strong>Core local formulas.</strong></p>
+<div class="formula">\[\nabla f(\theta) = ( \partial f/\partial\theta_{1}, ..., \partial f/\partial\theta_{d} )\]</div>
+<div class="formula">\[f(\theta) = f(\theta_{0}) + \langle \nabla f(\theta_{0}), \theta - \theta_{0} \rangle + O(\|\theta - \theta_{0}\|^{2})\]</div>
+<div class="formula">\[f(\theta) = f(\theta_{0}) + \langle \nabla f(\theta_{0}), \theta - \theta_{0} \rangle + (1/2)(\theta - \theta_{0})^{T}\nabla^{2}f(\theta_{0})(\theta - \theta_{0}) + O(\|\theta - \theta_{0}\|^{3})\]</div>
+<p><strong>Regularity inequalities used all course long.</strong></p>
+<div class="formula">\[\text{Convexity:} f(\theta_{0}) + \langle \nabla f(\theta_{0}), \theta - \theta_{0} \rangle \le f(\theta)\]</div>
+<div class="formula">\[\text{Smoothness:} f(\theta) \le f(\theta_{0}) + \langle \nabla f(\theta_{0}), \theta - \theta_{0} \rangle + (L/2)\|\theta - \theta_{0}\|^{2}\]</div>
+<div class="formula">\[\text{Strong convexity:} f(\theta_{0}) + \langle \nabla f(\theta_{0}), \theta - \theta_{0} \rangle + (\mu/2)\|\theta - \theta_{0}\|^{2} \le f(\theta)\]</div>
+<p><strong>Gradient descent.</strong></p>
+<div class="formula">\[\theta_{t+1} = \theta_{t} - \eta \nabla f(\theta_{t})\]</div>
+<p>The lecture gives two justifications for this update. First, it minimizes the first-order Taylor approximation inside a ball around the current point. Second, for an <code>L</code>-smooth function, the update with <code>&eta; = 1/L</code> minimizes the global quadratic upper bound around the current iterate.</p>
+<p><strong>Convergence rates for GD.</strong></p>
+<div class="formula">\[If f is convex and L-smooth, f(\theta_{t}) - f(\theta^*) \le \|\theta_{0} - \theta^*\|^{2} / ( 2 \eta (1 - \etaL/2) t )\]</div>
+<div class="formula">\[With \eta = 1/L, f(\theta_{t}) - f(\theta^*) \le (L \|\theta_{0} - \theta^*\|^{2}) / (2t)\]</div>
+<div class="formula">\[If f is L-smooth and \mu-strongly convex, f(\theta_{t}) - f(\theta^*) \le (L/2)(1 - \eta\mu)^{t} \|\theta_{0} - \theta^*\|^{2}\]</div>
+<p>The first regime is sublinear: dividing the error by 10 costs roughly 10 times more iterations. The second is linear: each iteration multiplies the error by a contraction factor.</p>
+<p><strong>Stochastic gradient descent.</strong></p>
+<div class="formula">\[g_{t}(\theta) = (1/b) \sum_{i \in I_{t}} \nabla f_{i}(\theta), \theta_{t} = \theta_{t-1} - \eta_{t} g_{t}(\theta_{t-1})\]</div>
+<div class="formula">\[\mathbb{E}[g_{t}(\theta_{t-1}) \mid \theta_{t-1}] = \nabla f(\theta_{t-1})\]</div>
+<p>On smooth convex objectives, the lecture emphasizes the averaged iterate and the rate <code>O(1 / sqrt(T))</code>, versus <code>O(1 / T)</code> for GD, together with a much cheaper per-iteration cost. The practical conclusion is that SGD is preferred for large-scale ML when moderate precision is enough.</p>
+<div class="formula">\[GD total complexity for precision \epsilon: O(nd / \epsilon), SGD total complexity: O(d / \epsilon^{2})\]</div>
+
+          </section>
+          <section class="panel">
+            <h2>Distinctions and Comparisons</h2>
+            <ul>
+  <li><strong>Gradient vs Hessian.</strong> The gradient gives direction; the Hessian gives curvature. Later second-order methods depend on this distinction.</li>
+  <li><strong>Critical point vs minimizer.</strong> <code>&nabla;f(&theta;)=0</code> is only necessary in general. Convexity plus second-order conditions are what turn local statements into global ones.</li>
+  <li><strong>Convex vs strongly convex.</strong> Strong convexity adds uniform curvature. The practical effect is not a cosmetic strengthening: it changes the rate from sublinear to linear.</li>
+  <li><strong>GD vs SGD.</strong> GD uses the whole dataset and has stable descent directions; SGD uses noisy cheaper directions and is often better when data are huge or only moderate accuracy is needed.</li>
+  <li><strong>Iteration count vs wall-clock cost.</strong> A method with fewer iterations is not automatically cheaper if each iteration is far more expensive.</li>
+</ul>
+
+          </section>
+          <section class="panel">
+            <h2>Exam-Oriented Understanding</h2>
+            <ul>
+  <li>A strong answer gives both the update equation and the reason behind it. For gradient descent, that means mentioning the steepest descent interpretation or the first-order/quadratic-upper-bound argument.</li>
+  <li>When stating a convergence rate, always attach the assumptions: convexity, smoothness, and strong convexity are not interchangeable.</li>
+  <li>For conditioning, do not just define <code>&kappa;</code>. Explain that large <code>&kappa;</code> means one direction is much flatter than another, which slows first-order methods.</li>
+  <li>For GD versus SGD, compare three things: convergence rate, per-iteration complexity, and the accuracy regime where one becomes preferable to the other.</li>
+  <li>Easy mistake to avoid: talking about SGD as if it were always better. The lecture's conclusion is conditional, not absolute.</li>
+</ul>
+
+          </section>
+          <section class="panel">
+            <h2>Source References</h2>
+            <ul class="source-list">
+<li><strong>Optimization Lecture 1</strong> (<a href="../APM52445_Optimization_2026_Lect1_annot.pdf"><code>APM52445_Optimization_2026_Lect1_annot.pdf</code></a>), slides 17-24: From supervised machine learning to optimization, ERM motivation, optimization challenges.</li>
+<li><strong>Optimization Lecture 1</strong> (<a href="../APM52445_Optimization_2026_Lect1_annot.pdf"><code>APM52445_Optimization_2026_Lect1_annot.pdf</code></a>), slides 30-56: Gradients, Hessians, Taylor expansion, level sets, optimality conditions, convexity, smoothness, strong convexity, conditioning.</li>
+<li><strong>Optimization Lecture 2</strong> (<a href="../APM52445-Optimization-Lect2.pdf"><code>APM52445-Optimization-Lect2.pdf</code></a>), slides 4-17: Gradient descent intuition, grounded formulations, convex and strongly convex convergence rates.</li>
+<li><strong>Optimization Lecture 2</strong> (<a href="../APM52445-Optimization-Lect2.pdf"><code>APM52445-Optimization-Lect2.pdf</code></a>), slides 18-33: SGD motivation, unbiased gradient oracle, averaged iterate, smooth-convex rate, GD versus SGD tradeoffs.</li>
+</ul>
+<div class="source-note">Only lecture PDFs are used as content sources here. The sample exam is used only to choose emphasis and exam-answer style.</div>
+          </section>
+          <section class="panel">
+            <h2>Relevant Exam Alignment</h2>
+            <p>The sample exam directly targets this chapter's material: define SGD, justify the gradient descent direction, explain the assumption needed for consistency, compute how rates scale over more iterations, define conditioning, and compare GD with SGD at different target precisions.</p>
+<p>To answer well, state the update, state the assumption class, and then interpret the rate. The exam style rewards short but complete reasoning chains more than isolated formulas.</p>
+
+          </section>
+        </div>
+        <div class="chapter-nav">
+          <a class="nav-pill" href="index.html">&larr; Index</a>
+          <a class="nav-pill" href="index.html">Back to Index</a>
+          <a class="nav-pill" href="02-deep-learning-foundations.html">DL Foundations &rarr;</a>
+        </div>
+
+            <footer>
+              Built locally from the PDFs in this folder. Lecture chapters use the lecture PDFs as their content source. The exam recap and quiz pages use the local exam PDFs for question wording, correction guidance, and emphasis, with non-lecture-backed material explicitly flagged.
+            </footer>
+          </main>
+        </body>
+        </html>

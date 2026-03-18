@@ -1,0 +1,169 @@
+<!doctype html>
+        <html lang="en">
+        <head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1">
+          <title>Deep Learning Training, Hyperparameters, and Regularization</title>
+          <link rel="stylesheet" href="styles.css">
+          <script>
+            window.MathJax = {
+              tex: {
+                inlineMath: [['\\(', '\\)']],
+                displayMath: [['\\[', '\\]']]
+              },
+              options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+              }
+            };
+          </script>
+          <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        </head>
+        <body>
+          <main class="page">
+            <header class="hero">
+              <p class="eyebrow">MAP545 Revision Site</p>
+              <h1>Deep Learning Training, Hyperparameters, and Regularization</h1>
+              <p class="subtitle">DL Training and Regularization</p>
+              <nav class="top-nav">
+                <a class="nav-pill" href="index.html">Index</a>
+<a class="nav-pill" href="01-optimization-foundations-and-basic-descent.html">01. Optimization Foundations</a>
+<a class="nav-pill" href="02-deep-learning-foundations.html">02. DL Foundations</a>
+<a class="nav-pill" href="03-optimization-extensions-i.html">03. Optimization Extensions I</a>
+<a class="nav-pill active" href="04-deep-learning-training-hyperparameters-and-regularization.html">04. DL Training and Regularization</a>
+<a class="nav-pill" href="05-convolutional-neural-networks.html">05. CNNs</a>
+<a class="nav-pill" href="06-recurrent-neural-networks-and-embeddings.html">06. RNNs and Embeddings</a>
+<a class="nav-pill" href="07-optimization-extensions-ii-and-dl-optimizers.html">07. Optimization Extensions II</a>
+<a class="nav-pill" href="exam-recap.html">Exam Recap</a>
+<a class="nav-pill" href="quiz-trainer.html">Quiz Trainer</a>
+              </nav>
+            </header>
+            <div class="chapter-nav">
+          <a class="nav-pill" href="03-optimization-extensions-i.html">&larr; Optimization Extensions I</a>
+          <a class="nav-pill" href="index.html">Back to Index</a>
+          <a class="nav-pill" href="05-convolutional-neural-networks.html">CNNs &rarr;</a>
+        </div>
+        <div class="sections">
+          <section class="panel">
+            <h2>Chapter Overview</h2>
+            <p>This chapter moves from the bare existence of neural networks to the practical question of making them train and generalize well. The lecture revisits features and backpropagation, then studies design choices: number of layers, activation functions, output units, losses, initialization, validation, and explicit regularization methods.</p>
+<p>It matters because many exam questions in the sample final are not about deriving a network from scratch but about choosing sensible ingredients, explaining why some pairings work and others fail, and naming ways to control overfitting.</p>
+<p>The central theme is compatibility: task type, output layer, loss, activation, initialization, and regularization all have to fit together. A lot of weak exam answers come from naming a technique without tying it back to the objective it solves.</p>
+
+          </section>
+          <section class="panel">
+            <h2>Important Definitions</h2>
+            <ul>
+  <li><strong>Hyperparameters.</strong> Architectural and optimization choices not learned directly by gradient descent, such as number of layers, number of neurons, learning-rate schedule, or regularization strength.</li>
+  <li><strong>Activation function.</strong> Nonlinearity applied after an affine transformation; examples in the lecture are step, sigmoid, tanh, ReLU, PReLU, ELU, maxout, and Swish.</li>
+  <li><strong>Dead neuron.</strong> A ReLU unit that outputs zero and stays inactive, making optimization harder.</li>
+  <li><strong>Output unit.</strong> The last-layer transformation matching the target type: linear, sigmoid, or softmax in the course material.</li>
+  <li><strong>Cross-entropy / negative log-likelihood.</strong> Classification loss comparing the predicted probability distribution to the empirical label distribution.</li>
+  <li><strong>Bias-variance decomposition.</strong> Error split into squared bias plus variance, with an extra noise term for prediction against noisy targets.</li>
+  <li><strong>Penalization.</strong> Add a complexity term to the training objective, typically only on weights in neural networks.</li>
+  <li><strong>Ridge / LASSO.</strong> <code>&ell;<sub>2</sub></code> and <code>&ell;<sub>1</sub></code> penalties, respectively.</li>
+  <li><strong>Dropout.</strong> Randomly remove units during training and rescale at prediction time.</li>
+  <li><strong>Batch normalization.</strong> Normalize activations within a batch, then learn affine parameters to restore flexible representations.</li>
+  <li><strong>Early stopping.</strong> Return the parameter values with lowest validation error instead of the latest iterate.</li>
+</ul>
+
+          </section>
+          <section class="panel">
+            <h2>Key Concepts and Intuition</h2>
+            <ul>
+  <li><strong>Architecture choice is mostly empirical in the lecture.</strong> There is no universal rule for the number of layers or neurons; the recommended strategy is task-driven experimentation, pruning, and comparison.</li>
+  <li><strong>Activation tradeoffs are optimization tradeoffs.</strong> Step units are unusable because their gradient is zero almost everywhere; sigmoid and tanh saturate; ReLU is cheap and often faster but can die; newer variants modify the negative side.</li>
+  <li><strong>The output layer must encode the semantics of the target.</strong> Regression is not a classification problem with the wrong activation, and multiclass classification is not just many independent sigmoids in the lecture treatment.</li>
+  <li><strong>Initialization is about breaking symmetry without destroying optimization.</strong> Setting all weights equal makes neurons within a layer behave identically and wastes the architecture.</li>
+  <li><strong>Regularization is a family, not one technique.</strong> Penalization, validation-based model choice, dropout, batch normalization, and early stopping all target overfitting from different angles.</li>
+</ul>
+
+          </section>
+          <section class="panel">
+            <h2>Mathematical Content</h2>
+            <p><strong>Activation functions emphasized in the lecture.</strong></p>
+<div class="formula">\[\text{Step:} \sigma(x) = 1_{x > 0}\]</div>
+<div class="formula">\[\text{Sigmoid:} \sigma(x) = \exp(x) / (1 + \exp(x))\]</div>
+<div class="formula">\[\text{Tanh:} \tanh(x) = (\exp(x) - \exp(-x)) / (\exp(x) + \exp(-x))\]</div>
+<div class="formula">\[\text{ReLU:} \max(0, x)\]</div>
+<div class="formula">\[\text{PReLU / Leaky ReLU:} \max(\alphax, x)\]</div>
+<div class="formula">\[\text{ELU:} x if x \ge 0, otherwise \alpha(\exp(x) - 1)\]</div>
+<div class="formula">\[\text{Swish:} x \exp(\betax) / (1 + \exp(\betax))\]</div>
+<p>The lecture conclusion slide is pragmatic: prefer ReLU or Swish, test Leaky ReLU / maxout / ELU, possibly try tanh, and generally avoid sigmoid in hidden layers.</p>
+<p><strong>Output layers.</strong></p>
+<div class="formula">\[\text{Linear output:} y^ = W^{(L)}z^{(L-1)} + b^{(L)}\]</div>
+<div class="formula">\[\text{Sigmoid output:} P(y^ = 1 \mid z^{(L-1)}) = \sigma( z^{(L-1)} )\]</div>
+<div class="formula">\[\text{Softmax:} P(y^ = i \mid z) = \exp(z_{i}) / \sum_{k=1}^{K} \exp(z_{k})\]</div>
+<p><strong>Losses.</strong></p>
+<div class="formula">\[MSE = (1/n) \sum (Y_{i} - f_{\theta}(X_{i}))^{2}\]</div>
+<div class="formula">\[MAE = (1/n) \sum |Y_{i} - f_{\theta}(X_{i})|\]</div>
+<div class="formula">\[\text{Cross-entropy:} \ell(y_{i}, f_{\theta}(x_{i})) = -\log( [ f_{\theta}(x_{i}) ]_{y_{i}} )\]</div>
+<div class="formula">\[\text{Classification losses shown side by side:} 0-1, quadratic, logistic, hinge\]</div>
+<p>The lecture explicitly warns that MSE should not be used with softmax output units.</p>
+<p><strong>Bias-variance decomposition.</strong></p>
+<div class="formula">\[\mathbb{E}[(f^_{\theta}(x) - f(x))^{2}] = (\mathbb{E}[f^_{\theta}(x)] - f(x))^{2} + \mathbb{E}[(f^_{\theta}(x) - \mathbb{E}[f^_{\theta}(x)])^{2}]\]</div>
+<p><strong>Penalization.</strong></p>
+<div class="formula">\[\min_{\theta} L(\theta, X, y) + \lambda pen(\theta)\]</div>
+<div class="formula">\[\text{Ridge:} pen(\theta) = \|\theta\|_{2}^{2}, LASSO: pen(\theta) = \|\theta\|_{1}\]</div>
+<div class="formula">\[\text{Ridge closed form:} \theta^_{\lambda,2} = (X^{T}X + \lambdaI)^{-1}X^{T}Y\]</div>
+<div class="formula">\[\text{LASSO on orthonormal design:} \theta^_{\lambda,1,j} = (X_{:,j}^{T}Y) (1 - \lambda / (2|X_{:,j}^{T}Y|))_{+}\]</div>
+<p><strong>Dropout algorithm.</strong></p>
+<p>For each mini-batch, sample Bernoulli masks for hidden and possibly input units, run forward and backward passes on the masked network, average the gradients, then update. At prediction time, use all units with weights multiplied by the probability of being kept.</p>
+<p><strong>Batch normalization.</strong></p>
+<div class="formula">\[\mu^{(k)}_{B} = (1/m) \sum_{i=1}^{m} a^{(k)}_{i}\]</div>
+<div class="formula">\[\sigma^{2}_{B,k} = (1/m) \sum_{i=1}^{m} (a^{(k)}_{i} - \mu^{(k)}_{B})^{2}\]</div>
+<div class="formula">\[a^^{(k)}_{i} = ( a^{(k)}_{i} - \mu^{(k)}_{B} ) / \sqrt{ \sigma^{2}_{B,k} + \epsilon }\]</div>
+<div class="formula">\[z^{(k)}_{i} = \gamma^{(k)} a^^{(k)}_{i} + \beta^{(k)}\]</div>
+<p><strong>Early stopping algorithm.</strong> Keep the parameter vector with lowest validation error, stop after a patience budget of repeated non-improvements, and return the best stored iterate rather than the last one.</p>
+
+          </section>
+          <section class="panel">
+            <h2>Distinctions and Comparisons</h2>
+            <ul>
+  <li><strong>ReLU vs sigmoid/tanh.</strong> ReLU avoids positive-side saturation and is cheap, but can die on the negative side. Sigmoid and tanh saturate and can create vanishing gradients.</li>
+  <li><strong>Output unit vs loss.</strong> Regression naturally pairs with linear outputs and MSE/MAE; binary classification with sigmoid and cross-entropy; multiclass classification with softmax and cross-entropy.</li>
+  <li><strong>Ridge vs LASSO.</strong> Ridge shrinks continuously and reduces variance; LASSO can create sparsity but has no closed form in general.</li>
+  <li><strong>Dropout vs batch normalization.</strong> Dropout injects stochastic masking; batch normalization rescales activations and often reduces sensitivity to initialization and learning rate.</li>
+  <li><strong>Validation vs early stopping.</strong> Validation measures generalization for model choice; early stopping uses validation dynamics to stop training and keep the best iterate.</li>
+</ul>
+
+          </section>
+          <section class="panel">
+            <h2>Exam-Oriented Understanding</h2>
+            <ul>
+  <li>When asked about ReLU, mention both its benefit and its drawback. The lecture's exam-ready language is: cheap to compute, no saturation toward <code>+infinity</code>, but dead neurons can occur.</li>
+  <li>For 0-1 loss, the key exam point is not "bad in practice" but "cannot be used to train with gradient-based methods because the derivative is zero almost everywhere".</li>
+  <li>For dropout, distinguish training time from prediction time. This is one of the easiest places to lose precision.</li>
+  <li>For regularization questions, do not list only penalization. The lectures explicitly present validation, penalization, dropout, batch normalization, and early stopping as distinct tools.</li>
+  <li>For architecture-choice questions, say there is no universal formula and that the lecture recommends empirical task-driven tuning.</li>
+</ul>
+
+          </section>
+          <section class="panel">
+            <h2>Source References</h2>
+            <ul class="source-list">
+<li><strong>Deep Learning Lecture 2</strong> (<a href="../2026_DL_2.pdf"><code>2026_DL_2.pdf</code></a>), slides 31-59: Hidden-layer size, activation functions, output units, classification losses, cross-entropy.</li>
+<li><strong>Deep Learning Lecture 2</strong> (<a href="../2026_DL_2.pdf"><code>2026_DL_2.pdf</code></a>), slides 62-73: Weight initialization, overfitting, bias-variance decomposition.</li>
+<li><strong>Deep Learning Lecture 2</strong> (<a href="../2026_DL_2.pdf"><code>2026_DL_2.pdf</code></a>), slides 77-90: Validation, penalization, ridge regression, LASSO, sparsity.</li>
+<li><strong>Deep Learning Lecture 2</strong> (<a href="../2026_DL_2.pdf"><code>2026_DL_2.pdf</code></a>), slides 92-108: Dropout, batch normalization, early stopping, additional overfitting countermeasures.</li>
+</ul>
+<div class="source-note">Only lecture PDFs are used as content sources here. The sample exam is used only to choose emphasis and exam-answer style.</div>
+          </section>
+          <section class="panel">
+            <h2>Relevant Exam Alignment</h2>
+            <p>The sample exam uses this chapter's material repeatedly: ReLU pros and cons, why 0-1 loss is unusable for training, detailed dropout procedure, four regularization techniques, and output-layer choices.</p>
+<p>A strong answer links each design choice to its practical purpose: trainability, numerical stability, generalization, or task compatibility.</p>
+
+          </section>
+        </div>
+        <div class="chapter-nav">
+          <a class="nav-pill" href="03-optimization-extensions-i.html">&larr; Optimization Extensions I</a>
+          <a class="nav-pill" href="index.html">Back to Index</a>
+          <a class="nav-pill" href="05-convolutional-neural-networks.html">CNNs &rarr;</a>
+        </div>
+
+            <footer>
+              Built locally from the PDFs in this folder. Lecture chapters use the lecture PDFs as their content source. The exam recap and quiz pages use the local exam PDFs for question wording, correction guidance, and emphasis, with non-lecture-backed material explicitly flagged.
+            </footer>
+          </main>
+        </body>
+        </html>

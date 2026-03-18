@@ -1,0 +1,154 @@
+<!doctype html>
+        <html lang="en">
+        <head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1">
+          <title>Optimization Extensions I: Acceleration, Variance Reduction, and Newton-Type Methods</title>
+          <link rel="stylesheet" href="styles.css">
+          <script>
+            window.MathJax = {
+              tex: {
+                inlineMath: [['\\(', '\\)']],
+                displayMath: [['\\[', '\\]']]
+              },
+              options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+              }
+            };
+          </script>
+          <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        </head>
+        <body>
+          <main class="page">
+            <header class="hero">
+              <p class="eyebrow">MAP545 Revision Site</p>
+              <h1>Optimization Extensions I: Acceleration, Variance Reduction, and Newton-Type Methods</h1>
+              <p class="subtitle">Optimization Extensions I</p>
+              <nav class="top-nav">
+                <a class="nav-pill" href="index.html">Index</a>
+<a class="nav-pill" href="01-optimization-foundations-and-basic-descent.html">01. Optimization Foundations</a>
+<a class="nav-pill" href="02-deep-learning-foundations.html">02. DL Foundations</a>
+<a class="nav-pill active" href="03-optimization-extensions-i.html">03. Optimization Extensions I</a>
+<a class="nav-pill" href="04-deep-learning-training-hyperparameters-and-regularization.html">04. DL Training and Regularization</a>
+<a class="nav-pill" href="05-convolutional-neural-networks.html">05. CNNs</a>
+<a class="nav-pill" href="06-recurrent-neural-networks-and-embeddings.html">06. RNNs and Embeddings</a>
+<a class="nav-pill" href="07-optimization-extensions-ii-and-dl-optimizers.html">07. Optimization Extensions II</a>
+<a class="nav-pill" href="exam-recap.html">Exam Recap</a>
+<a class="nav-pill" href="quiz-trainer.html">Quiz Trainer</a>
+              </nav>
+            </header>
+            <div class="chapter-nav">
+          <a class="nav-pill" href="02-deep-learning-foundations.html">&larr; DL Foundations</a>
+          <a class="nav-pill" href="index.html">Back to Index</a>
+          <a class="nav-pill" href="04-deep-learning-training-hyperparameters-and-regularization.html">DL Training and Regularization &rarr;</a>
+        </div>
+        <div class="sections">
+          <section class="panel">
+            <h2>Chapter Overview</h2>
+            <p>This chapter studies the first major upgrades to GD and SGD. The lecture sequence moves from momentum-based acceleration, to variance-reduced stochastic methods for finite sums, to second-order and quasi-second-order methods.</p>
+<p>It matters because the course repeatedly asks the same meta-question: which weakness of the baseline method is being corrected? Momentum addresses poor conditioning and directional inertia. Variance reduction addresses the noise floor of SGD. Newton-type methods address curvature directly.</p>
+<p>These methods are not presented as an unstructured list. They form a taxonomy: first-order deterministic, first-order stochastic, accelerated, variance-reduced, second-order, and quasi-Newton. The exam expects you to recognize these categories and explain the benefit and drawback of each.</p>
+
+          </section>
+          <section class="panel">
+            <h2>Important Definitions</h2>
+            <ul>
+  <li><strong>Momentum / Heavy Ball (HB).</strong> Add a fraction of the previous displacement to the current gradient step.</li>
+  <li><strong>Nesterov accelerated gradient (NAG).</strong> Apply the momentum shift first, then compute the gradient at the look-ahead point.</li>
+  <li><strong>Variance-reduced methods.</strong> Stochastic methods for finite-sum objectives that reuse past gradient information to reduce gradient noise.</li>
+  <li><strong>SAG.</strong> Stochastic Average Gradient: stores one past gradient per data point and uses their average.</li>
+  <li><strong>SVRG.</strong> Stochastic Variance Reduced Gradient: alternates outer loops computing a full gradient at an anchor point and inner-loop corrections around that anchor.</li>
+  <li><strong>Newton method.</strong> Second-order method using the inverse Hessian times the gradient.</li>
+  <li><strong>Quasi-Newton method.</strong> Approximate the Newton direction using only first-order information and low-rank Hessian approximations.</li>
+</ul>
+
+          </section>
+          <section class="panel">
+            <h2>Key Concepts and Intuition</h2>
+            <ul>
+  <li><strong>Acceleration is about memory of direction.</strong> If successive gradients point roughly the same way, throwing away past motion is wasteful. Momentum methods retain this consistency and can traverse badly conditioned valleys faster.</li>
+  <li><strong>NAG is more than "momentum with a different name".</strong> The lecture emphasizes the look-ahead point: the gradient is evaluated after the momentum move, which produces the stronger theoretical guarantees.</li>
+  <li><strong>Variance reduction tries to get the best of GD and SGD.</strong> The objective is to keep cheap iterations while removing the persistent noise that prevents high-accuracy convergence for vanilla SGD.</li>
+  <li><strong>Second-order methods use curvature rather than just slope.</strong> Newton's direction minimizes the local quadratic model, not just the linear approximation.</li>
+  <li><strong>Quasi-Newton methods are compromise methods.</strong> They give up exact Hessians to reduce cost from cubic to quadratic in the dimension while still mimicking curvature.</li>
+</ul>
+
+          </section>
+          <section class="panel">
+            <h2>Mathematical Content</h2>
+            <p><strong>Heavy Ball / Polyak momentum.</strong></p>
+<div class="formula">\[\theta_{t+1} = \theta_{t} - \eta_{t}\nabla f(\theta_{t}) + \beta_{t}(\theta_{t} - \theta_{t-1})\]</div>
+<p><strong>Nesterov accelerated gradient.</strong></p>
+<div class="formula">\[ζ_{t} = \theta_{t} + \beta_{t}(\theta_{t} - \theta_{t-1})\]</div>
+<div class="formula">\[\theta_{t+1} = ζ_{t} - \eta_{t}\nabla f(ζ_{t})\]</div>
+<p><strong>NAG rates highlighted in the lecture.</strong></p>
+<div class="formula">\[If f is L-smooth and convex, with \eta \le 1/L and \beta_{t+1} = t / (t + 3), then f(\theta_{t}) - f(\theta^*) \le 2\|\theta_{0} - \theta^*\|^{2} / (\eta(t+1)^{2})\]</div>
+<div class="formula">\[If f is L-smooth and \mu-strongly convex, choose \eta = 1/L and \beta = (1 - \sqrt{\mu/L}) / (1 + \sqrt{\mu/L}); then the rate improves to a linear contraction \in \sqrt{\mu/L}\]</div>
+<p><strong>Variance reduction for finite sums.</strong></p>
+<div class="formula">\[f(\theta) = (1/n) \sum_{i=1}^{n} f_{i}(\theta)\]</div>
+<div class="formula">\[\text{SAG update:} \theta_{t+1} = \theta_{t} - (\eta/n) \sum_{i=1}^{n} g_{i,t}\]</div>
+<p>Each <code>g<sub>i,t</sub></code> is the latest stored gradient for sample <code>i</code>. The update cost is SGD-like, but memory is <code>O(nd)</code>.</p>
+<div class="formula">\[\text{SVRG inner update:} \theta_{t,k+1} = \theta_{t,k} - \eta( \nabla f_{i}(\theta_{t,k}) - \nabla f_{i}(\theta_{t,0}) + \nabla f(\theta_{t,0}) )\]</div>
+<p>SVRG reduces memory to <code>O(d)</code>, but every inner step uses two sample gradients plus the periodically recomputed full gradient at the anchor point.</p>
+<div class="formula">\[\text{SAGA theorem slide:} \mathbb{E}[f(\theta_{T}) - f(\theta^*)] contracts geometrically under L-smoothness and \mu-strong convexity with constant step size\]</div>
+<p><strong>Newton method.</strong></p>
+<div class="formula">\[\theta_{t+1} = \theta_{t} - ( \nabla^{2}f(\theta_{t}) )^{-1}\nabla f(\theta_{t})\]</div>
+<p>The lecture interprets this as the exact minimizer of the local quadratic approximation. On quadratic functions, this approximation is exact everywhere, so Newton reaches the minimizer in one step from any starting point when the Hessian is invertible and positive definite.</p>
+<div class="formula">\[If f(\theta) = (1/2)\theta^{T}A\theta + b^{T}\theta + c, then \theta^* = -A^{-1}b and Newton produces \theta_{1} = \theta^*\]</div>
+<p>Near a solution of a smooth strongly convex function with Lipschitz Hessian, Newton has local quadratic convergence: the error is essentially squared at each step.</p>
+<p><strong>Quasi-Newton logic.</strong></p>
+<div class="formula">\[\theta_{t} = \theta_{t-1} - \eta_{t-1}B_{t-1}^{-1}\nabla f(\theta_{t-1})\]</div>
+<div class="formula">\[\text{Secant condition:} B_{t}(\theta_{t} - \theta_{t-1}) = \nabla f(\theta_{t}) - \nabla f(\theta_{t-1})\]</div>
+<p>This is the key idea behind BFGS and its limited-memory forms: mimic curvature using gradient differences, not explicit Hessians.</p>
+
+          </section>
+          <section class="panel">
+            <h2>Distinctions and Comparisons</h2>
+            <ul>
+  <li><strong>Heavy Ball vs NAG.</strong> Both use momentum; NAG evaluates the gradient at the look-ahead point and is the one with the clean acceleration theory emphasized in the lecture.</li>
+  <li><strong>SAG vs SVRG.</strong> SAG stores many gradients and is memory-heavy; SVRG stores little but pays an extra gradient-evaluation cost and has an extra loop-length hyperparameter.</li>
+  <li><strong>Second-order vs quasi-Newton.</strong> Newton is genuinely second-order because it uses the Hessian. Quasi-Newton is formally first-order because curvature is only approximated from gradient history.</li>
+  <li><strong>Acceleration vs variance reduction.</strong> Acceleration combats bad conditioning; variance reduction combats stochastic noise in finite sums. They solve different bottlenecks.</li>
+</ul>
+
+          </section>
+          <section class="panel">
+            <h2>Exam-Oriented Understanding</h2>
+            <ul>
+  <li>When asked about Nesterov, say why it is accelerated: the rate improves from <code>1/t</code> to <code>1/t<sup>2</sup></code> in the smooth convex case.</li>
+  <li>When asked about variance reduction, the core phrase is "reuse past gradient information to reduce variance while keeping stochastic-style updates".</li>
+  <li>For SAG versus SVRG, the safest contrast is memory cost versus per-step computation cost.</li>
+  <li>For Newton, always write the inverse Hessian update and mention the one-step convergence on quadratics.</li>
+  <li>Do not call quasi-Newton second-order in the strict sense used in the lecture summary slide.</li>
+</ul>
+
+          </section>
+          <section class="panel">
+            <h2>Source References</h2>
+            <ul class="source-list">
+<li><strong>Optimization Lecture 2</strong> (<a href="../APM52445-Optimization-Lect2.pdf"><code>APM52445-Optimization-Lect2.pdf</code></a>), slides 36-46: Momentum, Heavy Ball, Nesterov acceleration, accelerated rates and interpretation.</li>
+<li><strong>Optimization Lecture 2</strong> (<a href="../APM52445-Optimization-Lect2.pdf"><code>APM52445-Optimization-Lect2.pdf</code></a>), slides 47-58: Variance reduction motivation, SAG, SVRG, theoretical comparison and hyperparameters.</li>
+<li><strong>Optimization Lecture 2</strong> (<a href="../APM52445-Optimization-Lect2.pdf"><code>APM52445-Optimization-Lect2.pdf</code></a>), slides 59-70: Newton method, local quadratic model, quadratics, quasi-Newton and BFGS summary.</li>
+<li><strong>Optimization Lecture 3</strong> (<a href="../APM52445-Optimization-Lect3.pdf"><code>APM52445-Optimization-Lect3.pdf</code></a>), slides 10-46: Recap and complementary insight on acceleration, second-order methods, and variance reduction.</li>
+</ul>
+<div class="source-note">Only lecture PDFs are used as content sources here. The sample exam is used only to choose emphasis and exam-answer style.</div>
+          </section>
+          <section class="panel">
+            <h2>Relevant Exam Alignment</h2>
+            <p>The sample exam asks for the intuition behind Nesterov acceleration, for a variance-reduced method and its idea, for the specific SAG versus SVRG tradeoff, and for Newton's update together with its behavior on quadratic objectives.</p>
+<p>This chapter therefore needs both equations and short qualitative summaries: what information is reused, what cost is added, and what bottleneck is being fixed.</p>
+
+          </section>
+        </div>
+        <div class="chapter-nav">
+          <a class="nav-pill" href="02-deep-learning-foundations.html">&larr; DL Foundations</a>
+          <a class="nav-pill" href="index.html">Back to Index</a>
+          <a class="nav-pill" href="04-deep-learning-training-hyperparameters-and-regularization.html">DL Training and Regularization &rarr;</a>
+        </div>
+
+            <footer>
+              Built locally from the PDFs in this folder. Lecture chapters use the lecture PDFs as their content source. The exam recap and quiz pages use the local exam PDFs for question wording, correction guidance, and emphasis, with non-lecture-backed material explicitly flagged.
+            </footer>
+          </main>
+        </body>
+        </html>
