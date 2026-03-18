@@ -1,2 +1,4 @@
 revision-site-snapshot-pre-latex-20260317-0212/
 .DS_Store
+__pycache__/
+*.pyc
